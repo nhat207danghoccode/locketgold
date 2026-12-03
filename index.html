@@ -531,14 +531,19 @@ async function loadDevices(append = false) {
   } finally { loading = false; }
 }
 function normalizeDevice(d, site) {
-  const s = (d.sites && d.sites[site]) || {};
+  const sites = d.sites || {};
+  const own = sites[site] || {};
+  const any = Object.values(sites).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0))[0] || {};
+  const pick = k => own[k] ?? d[k] ?? any[k];
   const now = Date.now();
   const ban = d.bans && (d.bans.all || d.bans[site]);
   const kick = d.kicks && d.kicks[site];
-  let status = "active", until = 0;
+  let status = d.status || "active", until = d.until || 0;
   if (ban && (ban.until === 0 || ban.until > now)) { status = "banned"; until = ban.until; }
   else if (kick && kick.until > now) { status = "kicked"; until = kick.until; }
-  return { ...d, browser: s.browser, os: s.os, device: s.device, firstSeen: s.firstSeen, lastSeen: s.lastSeen, status, until };
+  else if (d.bans || d.kicks) { status = "active"; until = 0; }
+  return { ...d, browser: pick("browser"), os: pick("os"), device: pick("device"),
+           firstSeen: pick("firstSeen"), lastSeen: pick("lastSeen") ?? pick("last_seen") ?? pick("updatedAt"), status, until };
 }
 function dateFormat(value) { if (!value) return "Chưa rõ"; return new Date(value).toLocaleString("vi-VN"); }
 const ONLINE_WINDOW_MS = 90 * 1000;
