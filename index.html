@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#0b1020">
 <title>NHAT DEVICE MANAGER</title>
 <style>
-:root{color-scheme:dark;--bg:#090b0e;--side:#0d1014;--surface:#101419;--surface2:#0c1014;--line:#242a32;--text:#e7eaf0;--muted:#818b98;--soft:#b7c0cc;--blue:#8ab4f8;--green:#70c99b;--red:#e47c7c;--amber:#d7ad69}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{border:1px solid #394452;background:#dce6f2;color:#10151c;border-radius:5px;padding:8px 12px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;background:#090c10;border:1px solid #303741;border-radius:5px;padding:10px 11px;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#789bc8}label{display:block;color:var(--soft);font-size:12px;font-weight:600;margin:13px 0 6px}
+:root{color-scheme:dark;--bg:#080a0d;--side:#0b0e12;--surface:#10151b;--surface2:#0c1116;--line:#252d37;--text:#edf1f6;--muted:#8994a2;--soft:#c4ccd6;--blue:#9bbcf0;--green:#75d6a2;--red:#ed8585;--amber:#e2bd78}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 55% -25%,#18212c 0,transparent 48%),var(--bg);color:var(--text);font:13px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{border:1px solid #394452;background:#dce6f2;color:#10151c;border-radius:5px;padding:8px 12px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;background:#090c10;border:1px solid #303741;border-radius:5px;padding:10px 11px;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#789bc8}label{display:block;color:var(--soft);font-size:12px;font-weight:600;margin:13px 0 6px}
 .app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 25px;border-bottom:1px solid var(--line);font-size:13px;font-weight:750;letter-spacing:.025em}.logo{width:30px;height:30px;border:1px solid #46515f;display:grid;place-items:center;font-size:15px;color:#fff;background:#171d25}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.13em;margin-top:2px}.nav-label{font-size:10px;color:#697482;letter-spacing:.12em;font-weight:700;padding:23px 10px 8px}.nav a{display:flex;align-items:center;gap:10px;color:#9da7b4;text-decoration:none;padding:9px 10px;border-radius:4px;margin:2px 0;font-size:12px}.nav a:hover,.nav a.current{background:#191f27;color:#f0f3f7}.nav-mark{width:7px;height:7px;border:1px solid #687585;border-radius:2px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 9px 0;color:#77818d;font-size:11px}.version{display:inline-block;border:1px solid #303842;padding:2px 6px;margin-top:7px;font-size:10px}
-.main{min-width:0;padding:0 34px 40px;max-width:1500px;width:100%;margin:0 auto}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.top-right{display:flex;align-items:center;gap:13px}.system-state{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.page-head{padding:31px 0 23px;border-bottom:1px solid var(--line);margin-bottom:21px}.eyebrow{font-size:10px;letter-spacing:.14em;color:#8c98a7;text-transform:uppercase;font-weight:700}.page-head h1{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:7px 0 5px;font-weight:650}.page-head p{margin:0;color:var(--muted);font-size:12px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.section-title h2,.panel h2{font-size:14px;font-weight:650;margin:0}.sub{color:var(--muted);font-size:11px;margin:3px 0 0}.overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:14px;margin-bottom:21px}.panel{background:var(--surface);border:1px solid var(--line);padding:17px;min-width:0}.system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.system-item{padding:0 10px;border-right:1px solid var(--line);min-width:0}.system-item:first-child{padding-left:0}.system-item:last-child{border:0}.system-item small{display:block;color:var(--muted);font-size:10px}.system-item strong{display:block;font-size:12px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}.login-panel{align-self:stretch}.login-panel form{margin-top:14px}.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.secondary{background:#171d24;border-color:#343d48;color:#dce2e9}.danger{background:#321a1d;border-color:#704044;color:#efaaaa}.success{background:#17291f;border-color:#355a43;color:#9bdbb5}.warning{background:#302718;border-color:#66502e;color:#e2c38e}.message{min-height:18px;margin-top:9px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.message.error{color:var(--red)}.message.ok{color:var(--green)}.hidden{display:none!important}
-.admin-shell{display:grid;gap:20px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-top .sub{margin-top:4px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);margin-bottom:19px}.metric{padding:14px 16px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:21px;font-weight:600;margin-top:3px;letter-spacing:-.03em}.device-toolbar{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(220px,1.3fr) auto;gap:9px;align-items:end;margin:17px 0 12px}.device-toolbar label{margin:0 0 6px}.search-row{display:flex;gap:8px}.filterbar{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.filterbar button{font-size:10px;padding:6px 9px;background:transparent;border-color:#343c46;color:#aeb8c4}.filterbar button.selected{background:#202a36;border-color:#667c96;color:#edf3fa}.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#0c1014}.device-table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}.device-table th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#87919e;font-weight:650;background:#11161c;padding:11px 13px;border-bottom:1px solid var(--line)}.device-table td{padding:12px 13px;border-bottom:1px solid #20262e;vertical-align:middle;font-size:11px}.device-table tr:last-child td{border-bottom:0}.device-table tbody tr:hover{background:#121820}.device-name{font-weight:650;color:#e1e6ed;font-size:12px}.device-sub{font-size:10px;color:var(--muted);margin-top:3px}.uuid{font-family:ui-monospace,monospace;color:#8e9aaa;max-width:180px;overflow-wrap:anywhere}.presence{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:650;white-space:nowrap}.presence-dot{width:6px;height:6px;border-radius:50%;background:#707a86}.presence.is-online{color:var(--green)}.presence.is-online .presence-dot{background:var(--green)}.presence.is-offline{color:#929ba6}.pill{font-size:9px;font-weight:650;padding:3px 6px;border:1px solid #3a424d;color:#b9c2ce;white-space:nowrap}.pill.kicked{border-color:#66502e;color:#e2c38e}.pill.banned{border-color:#704044;color:#efaaaa}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{font-size:10px;padding:5px 7px;border-radius:4px}.last-seen{color:#c2cad4;white-space:nowrap}.last-seen small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.config-panel{margin-top:19px}.config-panel textarea{min-height:150px;resize:vertical;font:11px/1.5 ui-monospace,monospace}.dns-panel{margin-top:19px}.notice{padding:10px 12px;border-left:2px solid #8d7546;background:#17150f;color:#c9b98f;font-size:11px;margin-top:12px}.foot{text-align:left;color:#697482;font-size:10px;margin-top:27px;padding-top:14px;border-top:1px solid var(--line)}
+.main{min-width:0;padding:0 34px 40px;max-width:1500px;width:100%;margin:0 auto}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.top-right{display:flex;align-items:center;gap:13px}.system-state{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.page-head{padding:31px 0 23px;border-bottom:1px solid var(--line);margin-bottom:21px}.eyebrow{font-size:10px;letter-spacing:.14em;color:#8c98a7;text-transform:uppercase;font-weight:700}.page-head h1{font-size:clamp(27px,3vw,35px);line-height:1.15;letter-spacing:-.045em;margin:9px 0 7px;font-weight:680}.page-head p{margin:0;color:var(--muted);font-size:12px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.section-title h2,.panel h2{font-size:14px;font-weight:650;margin:0}.sub{color:var(--muted);font-size:11px;margin:3px 0 0}.overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:14px;margin-bottom:21px}.panel{background:linear-gradient(145deg,#121820 0%,#0e1319 100%);border:1px solid var(--line);padding:19px;min-width:0;box-shadow:0 14px 38px #00000020}.system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.system-item{padding:0 10px;border-right:1px solid var(--line);min-width:0}.system-item:first-child{padding-left:0}.system-item:last-child{border:0}.system-item small{display:block;color:var(--muted);font-size:10px}.system-item strong{display:block;font-size:12px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}.login-panel{align-self:stretch}.login-panel form{margin-top:14px}.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.secondary{background:#171d24;border-color:#343d48;color:#dce2e9}.danger{background:#321a1d;border-color:#704044;color:#efaaaa}.success{background:#17291f;border-color:#355a43;color:#9bdbb5}.warning{background:#302718;border-color:#66502e;color:#e2c38e}.message{min-height:18px;margin-top:9px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.message.error{color:var(--red)}.message.ok{color:var(--green)}.hidden{display:none!important}
+.admin-shell{display:grid;gap:20px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-top .sub{margin-top:4px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:linear-gradient(145deg,#121820,#0e1319);margin-bottom:19px;box-shadow:0 14px 38px #00000020}.metric{padding:14px 16px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:21px;font-weight:600;margin-top:3px;letter-spacing:-.03em}.device-toolbar{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(220px,1.3fr) auto;gap:9px;align-items:end;margin:17px 0 12px}.device-toolbar label{margin:0 0 6px}.search-row{display:flex;gap:8px}.filterbar{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.filterbar button{font-size:10px;padding:6px 9px;background:transparent;border-color:#343c46;color:#aeb8c4}.filterbar button.selected{background:#202a36;border-color:#667c96;color:#edf3fa}.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#0c1014}.device-table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}.device-table th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#87919e;font-weight:650;background:#11161c;padding:11px 13px;border-bottom:1px solid var(--line)}.device-table td{padding:12px 13px;border-bottom:1px solid #20262e;vertical-align:middle;font-size:11px}.device-table tr:last-child td{border-bottom:0}.device-table tbody tr:hover{background:#17202a}.device-table tbody tr{transition:background .15s ease}.device-table td{height:62px}.device-table th{position:sticky;top:0;z-index:1}.device-name{font-weight:650;color:#e1e6ed;font-size:12px}.device-sub{font-size:10px;color:var(--muted);margin-top:3px}.uuid{font-family:ui-monospace,monospace;color:#8e9aaa;max-width:180px;overflow-wrap:anywhere}.presence{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:650;white-space:nowrap}.presence-dot{width:6px;height:6px;border-radius:50%;background:#707a86}.presence.is-online{color:var(--green)}.presence.is-online .presence-dot{background:var(--green)}.presence.is-offline{color:#a2aab4}.presence.is-offline .presence-dot{background:#737d89}.last-seen{font-variant-numeric:tabular-nums}.pill{font-size:9px;font-weight:650;padding:3px 6px;border:1px solid #3a424d;color:#b9c2ce;white-space:nowrap}.pill.kicked{border-color:#66502e;color:#e2c38e}.pill.banned{border-color:#704044;color:#efaaaa}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{font-size:10px;padding:5px 7px;border-radius:4px}.last-seen{color:#c2cad4;white-space:nowrap}.last-seen small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.config-panel{margin-top:19px}.config-panel textarea{min-height:150px;resize:vertical;font:11px/1.5 ui-monospace,monospace}.dns-panel{margin-top:19px}.notice{padding:12px 14px;border:1px solid #51452f;border-left:3px solid #c49c5b;background:#17150f;color:#d7c69f;font-size:11px;margin-top:13px;line-height:1.65}.dns-panel{background:linear-gradient(145deg,#141a21,#0d1218)}.dns-panel h2{font-size:15px}.dns-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.dns-meta span{border:1px solid #303a46;background:#0b1016;padding:5px 8px;color:#aeb9c6;font-size:10px}.foot{text-align:left;color:#697482;font-size:10px;margin-top:27px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.app{grid-template-columns:64px minmax(0,1fr)}.sidebar{padding:18px 8px}.brand{justify-content:center;padding:0 0 20px}.brand-copy,.nav-label,.nav-text,.side-bottom{display:none}.nav a{justify-content:center;padding:12px 5px}.main{padding:0 20px 30px}.overview{grid-template-columns:1fr}}
 @media(max-width:620px){.app{display:block}.sidebar{position:static;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid var(--line);display:block}.brand{justify-content:flex-start;border:0;padding:0}.brand-copy{display:block}.nav{display:flex;gap:4px;margin-top:9px;overflow:auto}.nav a{flex:0 0 auto;padding:7px 9px}.nav-text{display:inline}.nav-mark{display:none}.main{padding:0 13px 25px}.topbar{height:49px}.page-head{padding:24px 0 18px}.page-head h1{font-size:23px}.panel{padding:13px}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px}.system-item:nth-child(2){border:0}.system-item:nth-child(3){padding-left:0}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:11px 9px}.metric strong{font-size:18px}.device-toolbar{grid-template-columns:1fr 1fr}.device-toolbar .search-box{grid-column:1/-1}.device-toolbar .refresh-box{grid-column:1/-1}.search-row button{white-space:nowrap}.admin-top{align-items:flex-start}.admin-top button{padding:7px 9px}}
 </style>
@@ -56,7 +56,7 @@
       <div class="metric"><small>TKBTEST</small><strong id="countTkbtest">—</strong></div>
     </div>
     <section id="devices" class="panel">
-      <div class="section-title"><div><h2>Danh sách thiết bị</h2><p class="sub">Trạng thái được xác định theo thời điểm hoạt động gần nhất.</p></div></div>
+      <div class="section-title"><div><h2>Danh sách thiết bị</h2><p class="sub">Quá 90 giây không có cập nhật hoạt động sẽ chuyển sang Offline.</p></div></div>
       <div class="device-toolbar">
         <div><label for="deviceSite">Website</label><select id="deviceSite"><option value="vaicanho">VAICANHO</option><option value="tkbtest">TKBTEST</option></select></div>
         <div class="search-box"><label for="deviceSearch">Tìm kiếm</label><input id="deviceSearch" placeholder="UUID, trình duyệt, hệ điều hành..."></div>
@@ -73,7 +73,7 @@
       <div class="btnrow"><button id="saveConfig" type="button">Lưu cấu hình</button><button class="secondary" id="reloadConfig" type="button">Tải lại</button></div><div class="message" id="adminMessage"></div>
     </section>
   </section>
-  <section id="dns" class="panel dns-panel"><h2>Cấu hình DNS cho iPhone</h2><p class="sub">Cloudflare Public DNS qua HTTPS.</p><div class="notice">Hồ sơ DNS độc lập, không can thiệp tài khoản hoặc quyền thuê bao ứng dụng.</div><div class="btnrow"><button id="downloadProfile">Tải cấu hình iPhone (.mobileconfig)</button></div><div class="message" id="profileMessage"></div></section>
+  <section id="dns" class="panel dns-panel"><h2>DNS Locket cho iPhone</h2><p class="sub">Hồ sơ Locket Gold VIP · LunaKey.Net · DNS-over-HTTPS.</p><div class="dns-meta"><span>freelocket.lunakey.net</span><span>HTTPS / DoH</span><span>iOS .mobileconfig</span></div><div class="notice">Hồ sơ này có cài chứng chỉ CA gốc và cấu hình DNS cho một số miền liên quan đến Locket. Chỉ cài nếu mày tin tưởng nhà cung cấp LunaKey.Net và hiểu rằng chứng chỉ CA được cài sẽ có quyền xác thực chứng chỉ trên thiết bị. Tao chưa thể xác minh độ an toàn của máy chủ hay chứng chỉ này.</div><div class="btnrow"><button id="downloadProfile">Tải hồ sơ DNS Locket (.mobileconfig)</button></div><div class="message" id="profileMessage"></div></section>
   <footer class="foot">NHAT DEVICE MANAGER · NHAT207</footer>
 </main>
 </div>
@@ -273,12 +273,36 @@ function dateFormat(value) {
   return new Date(value).toLocaleString("vi-VN");
 }
 
-const ONLINE_WINDOW_MS = 5 * 60 * 1000;
+const ONLINE_WINDOW_MS = 90 * 1000;
+
+function parseTimestamp(value) {
+  if (value === null || value === undefined || value === "") return 0;
+  let timestamp = typeof value === "number" ? value : Date.parse(value);
+  if (typeof value === "number" && timestamp < 1e12) timestamp *= 1000;
+  if (!Number.isFinite(timestamp) && /^\\d+$/.test(String(value))) {
+    timestamp = Number(value);
+    if (timestamp < 1e12) timestamp *= 1000;
+  }
+  return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : 0;
+}
 
 function getPresence(device) {
-  const lastSeen = device.lastSeen ? new Date(device.lastSeen).getTime() : 0;
-  const valid = Number.isFinite(lastSeen) && lastSeen > 0;
-  return { online: valid && (Date.now() - lastSeen) <= ONLINE_WINDOW_MS };
+  const lastSeen = parseTimestamp(device.lastSeen);
+  const age = lastSeen ? Math.max(0, Date.now() - lastSeen) : Infinity;
+  return { online: age <= ONLINE_WINDOW_MS, lastSeen, age };
+}
+
+function relativeTime(value) {
+  const timestamp = parseTimestamp(value);
+  if (!timestamp) return "Chưa ghi nhận";
+  const seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+  if (seconds < 10) return "Vừa xong";
+  if (seconds < 60) return seconds + " giây trước";
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes + " phút trước";
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + " giờ trước";
+  return Math.floor(hours / 24) + " ngày trước";
 }
 
 function renderDevices() {
@@ -316,9 +340,14 @@ function renderDevices() {
     const ptext = document.createElement("span"); ptext.textContent = online ? "Online" : "Offline";
     presence.append(dot, ptext); presenceCell.append(presence);
     const lastCell = document.createElement("td"); lastCell.className = "last-seen";
-    const last = d.lastSeen ? new Date(d.lastSeen) : null;
-    lastCell.textContent = last && !Number.isNaN(last.getTime()) ? last.toLocaleString("vi-VN") : "Chưa ghi nhận";
-    const first = document.createElement("small"); first.textContent = "Tạo lúc: " + dateFormat(d.createdAt); lastCell.append(first);
+    const last = getPresence(d).lastSeen ? new Date(getPresence(d).lastSeen) : null;
+    const relative = document.createElement("strong");
+    relative.textContent = relativeTime(d.lastSeen);
+    relative.style.fontWeight = "650";
+    lastCell.append(relative);
+    const exact = document.createElement("small");
+    exact.textContent = last ? last.toLocaleString("vi-VN") : "Chưa có dữ liệu hoạt động";
+    lastCell.append(exact);
     const accessCell = document.createElement("td");
     const access = document.createElement("span"); access.className = "pill " + (d.status === "banned" ? "banned" : d.status === "kicked" ? "kicked" : "");
     access.textContent = d.status === "banned" ? "ĐÃ BAN" : d.status === "kicked" ? "ĐÃ KICK" : "ĐƯỢC PHÉP"; accessCell.append(access);
@@ -393,50 +422,21 @@ $("saveConfig").addEventListener("click", async () => {
   }
 });
 
-$("downloadProfile").addEventListener("click", () => {
-  const profile = `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-<key>PayloadContent</key>
-<array>
-<dict>
-<key>DNSSettings</key>
-<dict>
-<key>DNSProtocol</key><string>HTTPS</string>
-<key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
-</dict>
-<key>PayloadDescription</key><string>Cloudflare encrypted DNS.</string>
-<key>PayloadDisplayName</key><string>NHAT DNS - Cloudflare DoH</string>
-<key>PayloadIdentifier</key><string>vn.nhat207.nhatdns.cloudflare.doh</string>
-<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
-<key>PayloadUUID</key><string>8A2E90D1-56C8-4A73-9D0E-5E0B8F6A12C4</string>
-<key>PayloadVersion</key><integer>1</integer>
-</dict>
-</array>
-<key>PayloadDescription</key><string>Standard encrypted DNS profile.</string>
-<key>PayloadDisplayName</key><string>NHAT DNS</string>
-<key>PayloadIdentifier</key><string>vn.nhat207.nhatdns.profile</string>
-<key>PayloadOrganization</key><string>NHAT DEVICE MANAGER</string>
-<key>PayloadRemovalDisallowed</key><false/>
-<key>PayloadType</key><string>Configuration</string>
-<key>PayloadUUID</key><string>3D99E4C2-1D7A-4E91-8F10-6A22B7C5D830</string>
-<key>PayloadVersion</key><integer>1</integer>
-</dict>
-</plist>`;
+const LOCKET_DNS_PROFILE = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>PayloadDisplayName</key>\n\t<string>Locket Gold VIP – Nguyễn Phi Nhật</string>\n\t<key>PayloadDescription</key>\n\t<string>Hồ sơ DNS và chứng chỉ dùng chung cho Locket. Bản hiển thị cá nhân hóa: Nguyễn Phi Nhật. Sau khi cài, chỉ bật tin cậy chứng chỉ nếu bạn thực sự tin tưởng nhà cung cấp chứng chỉ và máy chủ DNS trong hồ sơ.</string>\n\t<key>PayloadIdentifier</key>\n\t<string>net.lunakey.locket.vip.shared</string>\n\t<key>PayloadOrganization</key>\n\t<string>Nguyễn Phi Nhật</string>\n\t<key>PayloadType</key>\n\t<string>Configuration</string>\n\t<key>PayloadUUID</key>\n\t<string>F7050995-7867-5351-9B12-2C5436F74FD6</string>\n\t<key>PayloadVersion</key>\n\t<integer>1</integer>\n\t<key>PayloadRemovalDisallowed</key>\n\t<false/>\n\t<key>PayloadContent</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>PayloadType</key>\n\t\t\t<string>com.apple.security.root</string>\n\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>net.lunakey.locket.vip.shared.ca</string>\n\t\t\t<key>PayloadUUID</key>\n\t\t\t<string>1BE5645B-5331-52FF-905F-48942A570490</string>\n\t\t\t<key>PayloadVersion</key>\n\t\t\t<integer>1</integer>\n\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>Chứng chỉ CA LunaKey.Net</string>\n\t\t\t<key>PayloadCertificateFileName</key>\n\t\t\t<string>MyPrivateCA.der</string>\n\t\t\t<key>PayloadContent</key>\n\t\t\t<data>\n\t\t\tMIIDSDCCAjCgAwIBAgIUaumFnIZO9wdw/U1hrMDZmAtSRcIwDQYJ\n\t\t\tKoZIhvcNAQELBQAwPDELMAkGA1UEBhMCVk4xFTATBgNVBAoMDE15\n\t\t\tIExvY2FsIExhYjEWMBQGA1UEAwwNTXkgUHJpdmF0ZSBDQTAeFw0y\n\t\t\tNjEwMDEwNTM4MzJaFw0zNjA5MjgwNTM4MzJaMDwxCzAJBgNVBAYT\n\t\t\tAlZOMRUwEwYDVQQKDAxNeSBMb2NhbCBMYWIxFjAUBgNVBAMMDU15\n\t\t\tIFByaXZhdGUgQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK\n\t\t\tAoIBAQDFqRpZlXZxmi1AojTSl3UU9/aPtv/Pgb4F1XeheC2PPXyv\n\t\t\tEJZmbYzcWPG9J5lHmeDgljTVZjKzBRgokhUntTHnFm+5TpkKaA//\n\t\t\tCmohUOxyqQFvwP96P85a7FswquydTq0vBY1rDkxX49FK9sWT/TEE\n\t\t\tyVFTCprnVui/CVS3oJWkMd0Tp6cqAgprmVoBG6u89UE1I/82u9Ue\n\t\t\tlYeQViN33LMGQ50o8qs/dAh80LWca28bNgBoHe1c0TBNPMKEZlv/\n\t\t\tFo7P9Vc9mcYWeX2xrvM0eGzQlJZTTZBg9P7TA9ln8zLK38dKb+Wx\n\t\t\tggM+2tzORG6ZuXpEehVyANIQivkcDlSEOkqnAgMBAAGjQjBAMA8G\n\t\t\tA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQW\n\t\t\tBBSYPrTCyrwyLZ0OCMvE2YNEuev8DTANBgkqhkiG9w0BAQsFAAOC\n\t\t\tAQEAAdifQ6Nmx5IdG0XkCLRwTJYkNbrERnPaNh991QuKkD5PkTv5\n\t\t\tU9lnR5U10LFn2bleiGJ4QTkl6MKIKn7RIDUsyulba3InbAqZxsLy\n\t\t\td+WqBgwOYaDwjb9msWuXdpwMWChf/0Oa/sU1XSBAFsNXOqXYVmiQ\n\t\t\tf0Z/iTjBCmfaVRdxObdBE3/G7rLOgRG3AngfC8PYJ7aifFsJPB65\n\t\t\taBqC0qtcR5kL8KUx0WGkPYrpvgR+ce4h6mNtrR4fnjOp+FfJ6AI3\n\t\t\tVvhfDYeGBUuVP7M9OKIiQHDsb0VdmdzZnnvfaJD/jdgTx3Yn223n\n\t\t\tbmusW1VfhhGmBbmUY1ELti6rdhWPBhrVKg==\n\t\t\t</data>\n\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>LunaKey.Net</string>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>PayloadType</key>\n\t\t\t<string>com.apple.dnsSettings.managed</string>\n\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>net.lunakey.locket.vip.shared.dns</string>\n\t\t\t<key>PayloadUUID</key>\n\t\t\t<string>6F3972B1-B778-5EC8-8955-7D4DEF406DF2</string>\n\t\t\t<key>PayloadVersion</key>\n\t\t\t<integer>1</integer>\n\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>DNS Locket - LunaKey.Net</string>\n\t\t\t<key>DNSSettings</key>\n\t\t\t<dict>\n\t\t\t\t<key>DNSProtocol</key>\n\t\t\t\t<string>HTTPS</string>\n\t\t\t\t<key>ServerURL</key>\n\t\t\t\t<string>https://freelocket.lunakey.net/dns-query</string>\n\t\t\t\t<key>SupplementalMatchDomains</key>\n\t\t\t\t<array>\n\t\t\t\t\t<string>api.revenuecat.com</string>\n\t\t\t\t\t<string>.revenuecat.com</string>\n\t\t\t\t\t<string>*.revenuecat.com</string>\n\t\t\t\t\t<string>firebaseremoteconfig.googleapis.com</string>\n\t\t\t\t\t<string>.firebaseremoteconfig.googleapis.com</string>\n\t\t\t\t\t<string>*.firebaseremoteconfig.googleapis.com</string>\n\t\t\t\t\t<string>firebaseremoteconfigrealtime.googleapis.com</string>\n\t\t\t\t\t<string>.firebaseremoteconfigrealtime.googleapis.com</string>\n\t\t\t\t\t<string>*.firebaseremoteconfigrealtime.googleapis.com</string>\n\t\t\t\t\t<string>firebaselogging.googleapis.com</string>\n\t\t\t\t\t<string>.firebaselogging.googleapis.com</string>\n\t\t\t\t\t<string>*.firebaselogging.googleapis.com</string>\n\t\t\t\t\t<string>api.locketcamera.com</string>\n\t\t\t\t</array>\n\t\t\t\t<key>ServerAddresses</key>\n\t\t\t\t<array>\n\t\t\t\t\t<string>180.93.37.157</string>\n\t\t\t\t</array>\n\t\t\t</dict>\n\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>LunaKey.Net</string>\n\t\t</dict>\n\t</array>\n</dict>\n</plist>\n";
 
-  const blob = new Blob([profile], {
+$("downloadProfile").addEventListener("click", () => {
+  const blob = new Blob([LOCKET_DNS_PROFILE], {
     type: "application/x-apple-aspen-config"
   });
-
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "NHAT-LOCKET-DNS.mobileconfig";
+  link.download = "LocketGold_VIP_Nguyen_Phi_Nhat.mobileconfig";
+  document.body.appendChild(link);
   link.click();
-  URL.revokeObjectURL(url);
-
-  $("profileMessage").textContent = "Đã tạo hồ sơ DNS.";
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  $("profileMessage").textContent = "Đã tạo bản tải hồ sơ DNS Locket đúng theo file mày cung cấp.";
   $("profileMessage").className = "message ok";
 });
 
@@ -444,7 +444,7 @@ loadStatus();
 checkSession();
 setInterval(() => {
   if (!$("adminCard").classList.contains("hidden") && devices.length) renderDevices();
-}, 30000);
+}, 10000);
 </script>
 </body>
 </html>
