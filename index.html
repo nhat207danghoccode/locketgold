@@ -6,74 +6,195 @@
   <meta name="theme-color" content="#0b1020">
   <title>NHAT LOCKET DNS · Admin</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--panel2:#0e1729;--line:#26344d;--text:#edf3ff;--muted:#91a2bd;--blue:#6ea8fe;--green:#45d6a0;--amber:#f6c76b}
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#26344d;--text:#edf3ff;--muted:#91a2bd;--blue:#78aaff;--green:#45d6a0;--red:#ff7777}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3564 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    .wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3978ed,#8b65ee);box-shadow:0 8px 30px #3978ed44;font-size:20px}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
-    .hero{max-width:720px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}.hero p{color:var(--muted);font-size:16px;max-width:620px}
-    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(180deg,#141f35ee,#10192bee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0002}.card h2{font-size:17px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px currentColor}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.metric{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b1425}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:21px;margin-top:7px}.actions{display:grid;gap:10px;margin-top:20px}.action{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;border:1px solid var(--line);border-radius:13px;color:var(--text);text-decoration:none;background:#0b1425}.action span:last-child{color:var(--muted)}
-    .notice{margin-top:18px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;padding:13px 15px;border-radius:13px;font-size:13px}.foot{margin-top:28px;color:#70819d;font-size:12px;text-align:center}
-    @media(max-width:760px){.grid{grid-template-columns:1fr}.top{margin-bottom:32px}.wrap{padding:20px 15px 40px}.card{padding:18px}}
+    .wrap{max-width:1100px;margin:auto;padding:25px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3978ed,#8b65ee);font-size:20px}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+    h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}.muted{color:var(--muted)}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.intro{max-width:700px;margin-bottom:25px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(180deg,#141f35ee,#10192bee);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 18px 60px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+    .statusline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:12px 0}.dot{width:9px;height:9px;border-radius:50%;background:#f6c76b}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.metric{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0b1425}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:18px;margin-top:6px}
+    label{display:block;color:#c6d3e8;font-size:13px;margin:14px 0 7px}input,textarea{width:100%;background:#0a1324;border:1px solid #30415f;border-radius:11px;padding:12px 13px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--blue)}button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(135deg,#3978ed,#765ce5);color:white;font:700 14px inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{background:#1a2942;border:1px solid var(--line)}.message{min-height:22px;margin-top:11px;font-size:13px;color:var(--muted)}.message.error{color:var(--red)}.message.ok{color:var(--green)}.hidden{display:none!important}
+    textarea{min-height:150px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.notice{margin-top:16px;padding:12px 14px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;border-radius:12px;font-size:13px}.foot{text-align:center;color:#70819d;font-size:12px;margin-top:28px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:19px 14px 38px}.card{padding:17px}.top{margin-bottom:28px}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="top">
-      <div class="brand"><div class="logo">N</div><div>NHAT LOCKET DNS<div style="font-size:11px;color:var(--muted);font-weight:500">ADMIN CONSOLE</div></div></div>
-      <div class="tag">CONTROL PANEL · v0.1</div>
-    </header>
-    <section class="hero">
-      <div class="eyebrow">DNS service management</div>
-      <h1>Quản lý dịch vụ<br>từ một nơi.</h1>
-      <p>Bảng điều khiển quản trị NHAT LOCKET DNS. Theo dõi trạng thái backend, cấu hình dịch vụ và quản lý thiết bị sau khi các API bảo mật được triển khai.</p>
-    </section>
-    <section class="grid">
-      <article class="card">
-        <h2>Tình trạng hệ thống</h2>
-        <p class="sub">Dữ liệu đọc trực tiếp từ Cloudflare Worker.</p>
-        <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Đang kiểm tra kết nối…</span></div>
-        <div class="metrics">
-          <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
-          <div class="metric"><small>Database KV</small><strong id="database">—</strong></div>
-          <div class="metric"><small>Admin API</small><strong id="admin">Chưa bật</strong></div>
-          <div class="metric"><small>DNS-over-HTTPS</small><strong id="doh">Chưa cấu hình</strong></div>
-        </div>
-        <div class="notice">Giai đoạn hiện tại: giao diện nền đã tạo. Chức năng đăng nhập và thao tác quản trị sẽ chỉ được bật sau khi hoàn tất API xác thực ở Worker; không đặt mật khẩu hoặc Secret trong mã website công khai.</div>
-      </article>
-      <aside class="card">
-        <h2>Khu vực quản trị</h2>
-        <p class="sub">Các mục sẽ được mở sau khi xác thực được triển khai.</p>
-        <div class="actions">
-          <div class="action"><span>⌂ &nbsp; Tổng quan</span><span>Đang xây dựng</span></div>
-          <div class="action"><span>▣ &nbsp; Thiết bị</span><span>Đang xây dựng</span></div>
-          <div class="action"><span>⌁ &nbsp; Cấu hình DNS</span><span>Đang xây dựng</span></div>
-          <div class="action"><span>⇩ &nbsp; Hồ sơ cấu hình</span><span>Đang xây dựng</span></div>
-          <div class="action"><span>⚙ &nbsp; Cài đặt</span><span>Đang xây dựng</span></div>
-        </div>
-      </aside>
-    </section>
-    <footer class="foot">NHAT LOCKET DNS · Independent DNS configuration project</footer>
-  </main>
-  <script>
-    const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
-    const pretty = value => value === "online" || value === "connected" ? "Hoạt động" : value || "Chưa cấu hình";
-    async function loadStatus(){
-      try{
-        const res = await fetch(API + "/api/status", {headers:{Accept:"application/json"}});
-        if(!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const services = data.services || {};
-        document.getElementById("backend").textContent = pretty(services.backend);
-        document.getElementById("database").textContent = pretty(services.database);
-        document.getElementById("admin").textContent = pretty(services.admin);
-        document.getElementById("doh").textContent = pretty(services.doh);
-        document.getElementById("statusText").textContent = "Đã kết nối · phiên bản " + (data.version || "—");
-        document.getElementById("statusDot").style.background = "#45d6a0";
-      }catch(error){
-        document.getElementById("statusText").textContent = "Không kết nối được Worker";
-        document.getElementById("statusDot").style.background = "#ff7474";
-      }
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">N</div><div>NHAT LOCKET DNS<div class="muted" style="font-size:11px;font-weight:500">ADMIN CONSOLE</div></div></div>
+    <div class="tag">CONTROL PANEL · v0.2</div>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">DNS service management</div>
+    <h1>Quản lý dịch vụ<br>từ một nơi.</h1>
+    <p class="muted">Bảng điều khiển quản trị độc lập NHAT LOCKET DNS. Đăng nhập để xem và quản lý cấu hình dịch vụ.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Tình trạng hệ thống</h2>
+      <p class="sub">Thông tin đọc trực tiếp từ Cloudflare Worker.</p>
+      <div class="statusline"><span class="dot" id="statusDot"></span><span id="statusText">Đang kiểm tra kết nối…</span></div>
+      <div class="metrics">
+        <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
+        <div class="metric"><small>Database KV</small><strong id="database">—</strong></div>
+        <div class="metric"><small>Admin API</small><strong id="admin">—</strong></div>
+        <div class="metric"><small>DNS-over-HTTPS</small><strong id="doh">—</strong></div>
+      </div>
+      <div class="notice">DNS-over-HTTPS hiện chưa được cấu hình. Trang quản trị này không mở khóa hoặc cấp quyền Locket Gold; đây là dự án quản lý cấu hình DNS độc lập.</div>
+    </article>
+
+    <article class="card" id="loginCard">
+      <h2>Đăng nhập quản trị</h2>
+      <p class="sub">Sử dụng mật khẩu Admin đã lưu trong Cloudflare Worker.</p>
+      <form id="loginForm">
+        <label for="password">Mật khẩu Admin</label>
+        <input id="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="Nhập mật khẩu quản trị">
+        <div class="btnrow"><button id="loginButton" type="submit">Đăng nhập</button></div>
+      </form>
+      <div class="message" id="loginMessage" role="status"></div>
+    </article>
+
+    <article class="card hidden" id="adminCard" style="grid-column:1/-1">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div><h2>Khu vực quản trị</h2><p class="sub" style="margin-bottom:0">Phiên đăng nhập được lưu trong tab hiện tại và hết hạn sau 4 giờ.</p></div>
+        <button class="secondary" id="logoutButton" type="button">Đăng xuất</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Trạng thái phiên</small><strong id="sessionState">Đã xác thực</strong></div>
+        <div class="metric"><small>Số thiết bị</small><strong id="deviceCount">Chưa có dữ liệu</strong></div>
+      </div>
+      <div style="margin-top:22px">
+        <h2>Cấu hình dịch vụ</h2>
+        <p class="sub">Dữ liệu lưu trong Cloudflare KV. Chỉ lưu cấu hình công khai, không lưu mật khẩu hoặc khóa bí mật ở đây.</p>
+        <label for="configEditor">Nội dung cấu hình JSON</label>
+        <textarea id="configEditor" spellcheck="false">{}</textarea>
+        <div class="btnrow"><button id="saveConfig" type="button">Lưu cấu hình</button><button class="secondary" id="reloadConfig" type="button">Tải lại</button></div>
+        <div class="message" id="adminMessage" role="status"></div>
+      </div>
+    </article>
+  </section>
+  <footer class="foot">NHAT LOCKET DNS · Independent DNS configuration project</footer>
+</main>
+
+<script>
+  const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
+  const TOKEN_KEY = "nhat_locket_dns_session";
+  const $ = id => document.getElementById(id);
+  const token = () => sessionStorage.getItem(TOKEN_KEY) || "";
+  const pretty = value => value === "online" || value === "connected" ? "Hoạt động" : value === "configured" ? "Sẵn sàng" : value || "Chưa cấu hình";
+
+  async function api(path, options = {}) {
+    const headers = { Accept: "application/json", ...(options.headers || {}) };
+    if (options.body) headers["Content-Type"] = "application/json";
+    if (options.auth !== false && token()) headers.Authorization = "Bearer " + token();
+    const response = await fetch(API + path, { ...options, headers });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+    return data;
+  }
+
+  async function loadStatus() {
+    try {
+      const data = await api("/api/status", { auth: false });
+      const s = data.services || {};
+      $("backend").textContent = pretty(s.backend);
+      $("database").textContent = pretty(s.database);
+      $("admin").textContent = pretty(s.admin);
+      $("doh").textContent = pretty(s.doh);
+      $("statusText").textContent = "Đã kết nối · phiên bản " + (data.version || "—");
+      $("statusDot").style.background = "var(--green)";
+    } catch {
+      $("statusText").textContent = "Không kết nối được Worker";
+      $("statusDot").style.background = "var(--red)";
     }
-    loadStatus();
-  </script>
+  }
+
+  function showAdmin(visible) {
+    $("loginCard").classList.toggle("hidden", visible);
+    $("adminCard").classList.toggle("hidden", !visible);
+  }
+
+  async function loadAdminData() {
+    const [configResult, countResult] = await Promise.allSettled([
+      api("/api/admin/config"),
+      api("/api/admin/device/count")
+    ]);
+    if (configResult.status === "fulfilled") {
+      $("configEditor").value = JSON.stringify(configResult.value, null, 2);
+    } else {
+      $("adminMessage").textContent = "Không tải được cấu hình: " + configResult.reason.message;
+      $("adminMessage").className = "message error";
+    }
+    if (countResult.status === "fulfilled") {
+      $("deviceCount").textContent = countResult.value.total ?? 0;
+    } else {
+      $("deviceCount").textContent = "Chưa có dữ liệu";
+    }
+  }
+
+  async function checkSession() {
+    if (!token()) return showAdmin(false);
+    try {
+      await api("/api/session");
+      showAdmin(true);
+      await loadAdminData();
+    } catch {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showAdmin(false);
+    }
+  }
+
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("loginButton");
+    const message = $("loginMessage");
+    button.disabled = true;
+    message.className = "message";
+    message.textContent = "Đang xác thực…";
+    try {
+      const result = await api("/api/login", {
+        method: "POST",
+        auth: false,
+        body: JSON.stringify({ password: $("password").value })
+      });
+      sessionStorage.setItem(TOKEN_KEY, result.token);
+      $("password").value = "";
+      message.textContent = "";
+      showAdmin(true);
+      await loadAdminData();
+    } catch (error) {
+      message.textContent = error.message;
+      message.className = "message error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("logoutButton").addEventListener("click", async () => {
+    try { await api("/api/logout", { method: "POST" }); } catch {}
+    sessionStorage.removeItem(TOKEN_KEY);
+    $("adminMessage").textContent = "";
+    showAdmin(false);
+  });
+
+  $("reloadConfig").addEventListener("click", loadAdminData);
+
+  $("saveConfig").addEventListener("click", async () => {
+    const message = $("adminMessage");
+    try {
+      const config = JSON.parse($("configEditor").value);
+      await api("/api/admin/config", { method: "POST", body: JSON.stringify(config) });
+      message.textContent = "Đã lưu cấu hình vào KV.";
+      message.className = "message ok";
+    } catch (error) {
+      message.textContent = "Không thể lưu: " + error.message;
+      message.className = "message error";
+    }
+  });
+
+  loadStatus();
+  checkSession();
+</script>
 </body>
 </html>
