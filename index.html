@@ -7,223 +7,76 @@
 <meta name="theme-color" content="#0b1020">
 <title>NHAT DEVICE MANAGER</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0b1020;
-  --panel:#111a2e;
-  --line:#26344d;
-  --text:#edf3ff;
-  --muted:#91a2bd;
-  --blue:#78aaff;
-  --green:#45d6a0;
-  --red:#ff7777;
-  --yellow:#f6c76b;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3564 0%,transparent 60%),var(--bg);
-  color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh
-}
-button,input,select,textarea{font:inherit}
-button{
-  border:0;border-radius:10px;padding:11px 15px;
-  background:linear-gradient(135deg,#3978ed,#765ce5);
-  color:white;font-weight:700;cursor:pointer
-}
-button:disabled{opacity:.5;cursor:wait}
-input,select,textarea{
-  width:100%;background:#0a1324;border:1px solid #30415f;
-  border-radius:11px;padding:12px;color:var(--text);outline:none
-}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-label{display:block;color:#c6d3e8;font-size:13px;margin:13px 0 7px}
-.wrap{max-width:1150px;margin:auto;padding:24px 17px 50px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800}
-.logo{
-  width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#3978ed,#8b65ee);font-size:21px
-}
-.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
-.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}
-h2{font-size:18px;margin:0 0 5px}
-p{margin-top:5px}
-.muted,.sub{color:var(--muted)}
-.intro{max-width:700px;margin-bottom:25px}
-.sub{font-size:13px;margin:0 0 17px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{
-  background:linear-gradient(180deg,#141f35ee,#10192bee);
-  border:1px solid var(--line);border-radius:18px;padding:20px;
-  box-shadow:0 18px 60px #0002;min-width:0
-}
-.full{grid-column:1/-1}
-.statusline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:12px 0}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
-.metric{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b1425;min-width:0}
-.metric small{display:block;color:var(--muted);font-size:12px}
-.metric strong{display:block;font-size:18px;margin-top:5px;overflow-wrap:anywhere}
-.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.secondary{background:#1a2942;border:1px solid var(--line)}
-.danger{background:#842e40}
-.success{background:#176b52}
-.warning{background:#72551f}
-.message{min-height:21px;margin-top:10px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.message.error{color:var(--red)}
-.message.ok{color:var(--green)}
-.notice{padding:12px 14px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;border-radius:12px;font-size:13px;margin-top:15px}
-.hidden{display:none!important}
-.device-list{display:grid;gap:11px;margin-top:15px}
-.device{
-  background:#0b1425;border:1px solid var(--line);
-  border-radius:13px;padding:15px;min-width:0
-}
-.device-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.device-title{font-weight:750}
-.device-meta{font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px;overflow-wrap:anywhere;white-space:pre-line}
-.uuid{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
-.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:#26344d;color:#cbd8ee}
-.pill.active{background:#164936;color:#7bf0bd}
-.pill.kicked{background:#59431d;color:#ffda82}
-.pill.banned{background:#642b37;color:#ff9eaa}
-.device-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.device-actions button{font-size:12px;padding:8px 11px}
-.search-row{display:grid;grid-template-columns:1fr auto;gap:9px}
-textarea{min-height:130px;resize:vertical;font:13px/1.5 ui-monospace,monospace}
-.foot{text-align:center;color:#70819d;font-size:12px;margin-top:30px}
-@media(max-width:720px){
- .grid{grid-template-columns:1fr}
- .full{grid-column:auto}
- .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
- .wrap{padding:18px 13px 35px}
- .card{padding:16px}
- .top{margin-bottom:25px}
- .search-row{grid-template-columns:1fr}
-}
+:root{color-scheme:dark;--bg:#090b0e;--side:#0d1014;--surface:#101419;--surface2:#0c1014;--line:#242a32;--text:#e7eaf0;--muted:#818b98;--soft:#b7c0cc;--blue:#8ab4f8;--green:#70c99b;--red:#e47c7c;--amber:#d7ad69}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{border:1px solid #394452;background:#dce6f2;color:#10151c;border-radius:5px;padding:8px 12px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;background:#090c10;border:1px solid #303741;border-radius:5px;padding:10px 11px;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#789bc8}label{display:block;color:var(--soft);font-size:12px;font-weight:600;margin:13px 0 6px}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 25px;border-bottom:1px solid var(--line);font-size:13px;font-weight:750;letter-spacing:.025em}.logo{width:30px;height:30px;border:1px solid #46515f;display:grid;place-items:center;font-size:15px;color:#fff;background:#171d25}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.13em;margin-top:2px}.nav-label{font-size:10px;color:#697482;letter-spacing:.12em;font-weight:700;padding:23px 10px 8px}.nav a{display:flex;align-items:center;gap:10px;color:#9da7b4;text-decoration:none;padding:9px 10px;border-radius:4px;margin:2px 0;font-size:12px}.nav a:hover,.nav a.current{background:#191f27;color:#f0f3f7}.nav-mark{width:7px;height:7px;border:1px solid #687585;border-radius:2px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 9px 0;color:#77818d;font-size:11px}.version{display:inline-block;border:1px solid #303842;padding:2px 6px;margin-top:7px;font-size:10px}
+.main{min-width:0;padding:0 34px 40px;max-width:1500px;width:100%;margin:0 auto}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.top-right{display:flex;align-items:center;gap:13px}.system-state{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.page-head{padding:31px 0 23px;border-bottom:1px solid var(--line);margin-bottom:21px}.eyebrow{font-size:10px;letter-spacing:.14em;color:#8c98a7;text-transform:uppercase;font-weight:700}.page-head h1{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:7px 0 5px;font-weight:650}.page-head p{margin:0;color:var(--muted);font-size:12px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.section-title h2,.panel h2{font-size:14px;font-weight:650;margin:0}.sub{color:var(--muted);font-size:11px;margin:3px 0 0}.overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:14px;margin-bottom:21px}.panel{background:var(--surface);border:1px solid var(--line);padding:17px;min-width:0}.system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.system-item{padding:0 10px;border-right:1px solid var(--line);min-width:0}.system-item:first-child{padding-left:0}.system-item:last-child{border:0}.system-item small{display:block;color:var(--muted);font-size:10px}.system-item strong{display:block;font-size:12px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}.login-panel{align-self:stretch}.login-panel form{margin-top:14px}.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.secondary{background:#171d24;border-color:#343d48;color:#dce2e9}.danger{background:#321a1d;border-color:#704044;color:#efaaaa}.success{background:#17291f;border-color:#355a43;color:#9bdbb5}.warning{background:#302718;border-color:#66502e;color:#e2c38e}.message{min-height:18px;margin-top:9px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.message.error{color:var(--red)}.message.ok{color:var(--green)}.hidden{display:none!important}
+.admin-shell{display:grid;gap:20px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-top .sub{margin-top:4px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);margin-bottom:19px}.metric{padding:14px 16px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:21px;font-weight:600;margin-top:3px;letter-spacing:-.03em}.device-toolbar{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(220px,1.3fr) auto;gap:9px;align-items:end;margin:17px 0 12px}.device-toolbar label{margin:0 0 6px}.search-row{display:flex;gap:8px}.filterbar{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.filterbar button{font-size:10px;padding:6px 9px;background:transparent;border-color:#343c46;color:#aeb8c4}.filterbar button.selected{background:#202a36;border-color:#667c96;color:#edf3fa}.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#0c1014}.device-table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}.device-table th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#87919e;font-weight:650;background:#11161c;padding:11px 13px;border-bottom:1px solid var(--line)}.device-table td{padding:12px 13px;border-bottom:1px solid #20262e;vertical-align:middle;font-size:11px}.device-table tr:last-child td{border-bottom:0}.device-table tbody tr:hover{background:#121820}.device-name{font-weight:650;color:#e1e6ed;font-size:12px}.device-sub{font-size:10px;color:var(--muted);margin-top:3px}.uuid{font-family:ui-monospace,monospace;color:#8e9aaa;max-width:180px;overflow-wrap:anywhere}.presence{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:650;white-space:nowrap}.presence-dot{width:6px;height:6px;border-radius:50%;background:#707a86}.presence.is-online{color:var(--green)}.presence.is-online .presence-dot{background:var(--green)}.presence.is-offline{color:#929ba6}.pill{font-size:9px;font-weight:650;padding:3px 6px;border:1px solid #3a424d;color:#b9c2ce;white-space:nowrap}.pill.kicked{border-color:#66502e;color:#e2c38e}.pill.banned{border-color:#704044;color:#efaaaa}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{font-size:10px;padding:5px 7px;border-radius:4px}.last-seen{color:#c2cad4;white-space:nowrap}.last-seen small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.config-panel{margin-top:19px}.config-panel textarea{min-height:150px;resize:vertical;font:11px/1.5 ui-monospace,monospace}.dns-panel{margin-top:19px}.notice{padding:10px 12px;border-left:2px solid #8d7546;background:#17150f;color:#c9b98f;font-size:11px;margin-top:12px}.foot{text-align:left;color:#697482;font-size:10px;margin-top:27px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.app{grid-template-columns:64px minmax(0,1fr)}.sidebar{padding:18px 8px}.brand{justify-content:center;padding:0 0 20px}.brand-copy,.nav-label,.nav-text,.side-bottom{display:none}.nav a{justify-content:center;padding:12px 5px}.main{padding:0 20px 30px}.overview{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{position:static;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid var(--line);display:block}.brand{justify-content:flex-start;border:0;padding:0}.brand-copy{display:block}.nav{display:flex;gap:4px;margin-top:9px;overflow:auto}.nav a{flex:0 0 auto;padding:7px 9px}.nav-text{display:inline}.nav-mark{display:none}.main{padding:0 13px 25px}.topbar{height:49px}.page-head{padding:24px 0 18px}.page-head h1{font-size:23px}.panel{padding:13px}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px}.system-item:nth-child(2){border:0}.system-item:nth-child(3){padding-left:0}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:11px 9px}.metric strong{font-size:18px}.device-toolbar{grid-template-columns:1fr 1fr}.device-toolbar .search-box{grid-column:1/-1}.device-toolbar .refresh-box{grid-column:1/-1}.search-row button{white-space:nowrap}.admin-top{align-items:flex-start}.admin-top button{padding:7px 9px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-
-<header class="top">
-  <div class="brand">
-    <div class="logo">N</div>
-    <div>
-      NHAT DEVICE MANAGER
-      <div class="muted" style="font-size:11px;font-weight:500">ADMIN CONTROL PANEL</div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">N</div><div class="brand-copy">NHAT DEVICE MANAGER<small>ADMIN CONSOLE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="current" href="#overview"><span class="nav-mark"></span><span class="nav-text">Tổng quan</span></a>
+    <a href="#devices"><span class="nav-mark"></span><span class="nav-text">Thiết bị</span></a>
+    <a href="#configuration"><span class="nav-mark"></span><span class="nav-text">Cấu hình</span></a>
+    <a href="#dns"><span class="nav-mark"></span><span class="nav-text">DNS iPhone</span></a>
+  </nav>
+  <div class="side-bottom">NHAT207<br><span class="version">VERSION 2.0.0</span></div>
+</aside>
+<main class="main">
+  <header class="topbar"><span>CONTROL PANEL / DEVICE MANAGEMENT</span><div class="top-right"><span class="system-state"><i class="dot" id="statusDot"></i><span id="statusText">Đang kiểm tra...</span></span></div></header>
+  <section class="page-head" id="overview"><div class="eyebrow">Workspace overview</div><h1>Quản lý thiết bị</h1><p>Theo dõi các thiết bị truy cập VAICANHO và TKBTEST.</p></section>
+  <section class="overview">
+    <article class="panel">
+      <div class="section-title"><div><h2>Tình trạng hệ thống</h2><p class="sub">Kết nối trực tiếp Cloudflare Worker</p></div></div>
+      <div class="system-grid">
+        <div class="system-item"><small>Backend</small><strong id="backend">—</strong></div>
+        <div class="system-item"><small>KV Database</small><strong id="database">—</strong></div>
+        <div class="system-item"><small>Admin API</small><strong id="admin">—</strong></div>
+        <div class="system-item"><small>Version</small><strong id="version">—</strong></div>
+      </div>
+    </article>
+    <article class="panel login-panel" id="loginCard">
+      <h2>Đăng nhập quản trị</h2><p class="sub">Sử dụng mật khẩu Admin trên Cloudflare.</p>
+      <form id="loginForm"><label for="password">Mật khẩu Admin</label><input id="password" type="password" maxlength="256" autocomplete="current-password" required placeholder="Nhập mật khẩu"><div class="btnrow"><button id="loginButton" type="submit">Đăng nhập</button></div></form>
+      <div class="message" id="loginMessage"></div>
+    </article>
+  </section>
+  <section class="admin-shell hidden" id="adminCard">
+    <div class="admin-top"><div><h2>Khu vực quản trị</h2><p class="sub">Phiên quản trị có hiệu lực 4 giờ.</p></div><button class="secondary" id="logoutButton">Đăng xuất</button></div>
+    <div class="metrics">
+      <div class="metric"><small>Tổng thiết bị</small><strong id="totalDevices">—</strong></div>
+      <div class="metric"><small>VAICANHO</small><strong id="countVaicanho">—</strong></div>
+      <div class="metric"><small>TKBTEST</small><strong id="countTkbtest">—</strong></div>
     </div>
-  </div>
-  <div class="tag">VERSION 2.0.0</div>
-</header>
-
-<section class="intro">
-  <div class="eyebrow">Device management system</div>
-  <h1>Quản lý thiết bị<br>từ một nơi.</h1>
-  <p class="muted">Bảng điều khiển tập trung cho VAICANHO và TKBTEST.</p>
-</section>
-
-<section class="grid">
-
-<article class="card">
-  <h2>Tình trạng hệ thống</h2>
-  <p class="sub">Kết nối trực tiếp Cloudflare Worker.</p>
-  <div class="statusline">
-    <span class="dot" id="statusDot"></span>
-    <span id="statusText">Đang kiểm tra...</span>
-  </div>
-  <div class="metrics">
-    <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
-    <div class="metric"><small>KV Database</small><strong id="database">—</strong></div>
-    <div class="metric"><small>Admin API</small><strong id="admin">—</strong></div>
-    <div class="metric"><small>Version</small><strong id="version">—</strong></div>
-  </div>
-</article>
-
-<article class="card" id="loginCard">
-  <h2>Đăng nhập quản trị</h2>
-  <p class="sub">Sử dụng mật khẩu Admin trên Cloudflare.</p>
-  <form id="loginForm">
-    <label for="password">Mật khẩu Admin</label>
-    <input id="password" type="password" maxlength="256" autocomplete="current-password" required placeholder="Nhập mật khẩu">
-    <div class="btnrow">
-      <button id="loginButton" type="submit">Đăng nhập</button>
-    </div>
-  </form>
-  <div class="message" id="loginMessage"></div>
-</article>
-
-<section class="card full hidden" id="adminCard">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div>
-      <h2>Khu vực quản trị</h2>
-      <p class="sub">Phiên quản trị có hiệu lực 4 giờ.</p>
-    </div>
-    <button class="secondary" id="logoutButton">Đăng xuất</button>
-  </div>
-
-  <div class="metrics">
-    <div class="metric"><small>Tổng thiết bị</small><strong id="totalDevices">—</strong></div>
-    <div class="metric"><small>VAICANHO</small><strong id="countVaicanho">—</strong></div>
-    <div class="metric"><small>TKBTEST</small><strong id="countTkbtest">—</strong></div>
-    <div class="metric"><small>Trạng thái</small><strong style="color:var(--green)">Online</strong></div>
-  </div>
-
-  <div style="margin-top:25px">
-    <h2>Quản lý thiết bị</h2>
-    <p class="sub">Chọn website để xem và quản lý thiết bị riêng biệt.</p>
-
-    <label for="deviceSite">Website</label>
-    <select id="deviceSite">
-      <option value="vaicanho">VAICANHO</option>
-      <option value="tkbtest">TKBTEST</option>
-    </select>
-
-    <label for="deviceSearch">Tìm kiếm thiết bị</label>
-    <div class="search-row">
-      <input id="deviceSearch" placeholder="UUID, trình duyệt, hệ điều hành...">
-      <button id="refreshDevices" type="button">Làm mới</button>
-    </div>
-
-    <div class="btnrow">
-      <button class="secondary" id="filterAll" type="button">Tất cả</button>
-      <button class="secondary" id="filterActive" type="button">Hoạt động</button>
-      <button class="secondary" id="filterKicked" type="button">Đã kick</button>
-      <button class="secondary" id="filterBanned" type="button">Đã ban</button>
-    </div>
-
-    <div class="message" id="deviceMessage"></div>
-    <div class="device-list" id="deviceList">Chưa tải danh sách.</div>
-  </div>
-
-  <div style="margin-top:30px">
-    <h2>Cấu hình dịch vụ</h2>
-    <p class="sub">Cấu hình công khai được lưu trong Cloudflare KV.</p>
-    <label for="configEditor">Nội dung JSON</label>
-    <textarea id="configEditor" spellcheck="false">{}</textarea>
-    <div class="btnrow">
-      <button id="saveConfig" type="button">Lưu cấu hình</button>
-      <button class="secondary" id="reloadConfig" type="button">Tải lại</button>
-    </div>
-    <div class="message" id="adminMessage"></div>
-  </div>
-</section>
-
-<section class="card full">
-  <h2>Cấu hình DNS cho iPhone</h2>
-  <p class="sub">Cloudflare Public DNS qua HTTPS.</p>
-  <div class="notice">Hồ sơ DNS độc lập, không can thiệp tài khoản hoặc quyền thuê bao ứng dụng.</div>
-  <div class="btnrow">
-    <button id="downloadProfile">Tải cấu hình iPhone (.mobileconfig)</button>
-  </div>
-  <div class="message" id="profileMessage"></div>
-</section>
-
-</section>
-<footer class="foot">NHAT DEVICE MANAGER · NHAT207</footer>
+    <section id="devices" class="panel">
+      <div class="section-title"><div><h2>Danh sách thiết bị</h2><p class="sub">Trạng thái được xác định theo thời điểm hoạt động gần nhất.</p></div></div>
+      <div class="device-toolbar">
+        <div><label for="deviceSite">Website</label><select id="deviceSite"><option value="vaicanho">VAICANHO</option><option value="tkbtest">TKBTEST</option></select></div>
+        <div class="search-box"><label for="deviceSearch">Tìm kiếm</label><input id="deviceSearch" placeholder="UUID, trình duyệt, hệ điều hành..."></div>
+        <div class="refresh-box"><label>&nbsp;</label><button id="refreshDevices" type="button">Làm mới</button></div>
+      </div>
+      <div class="filterbar">
+        <button class="selected" id="filterAll" type="button">Tất cả</button><button id="filterOnline" type="button">Online</button><button id="filterOffline" type="button">Offline</button><button id="filterActive" type="button">Được phép</button><button id="filterKicked" type="button">Đã kick</button><button id="filterBanned" type="button">Đã ban</button>
+      </div>
+      <div class="message" id="deviceMessage"></div><div class="table-wrap" id="deviceList">Chưa tải danh sách.</div>
+    </section>
+    <section id="configuration" class="panel config-panel">
+      <h2>Cấu hình dịch vụ</h2><p class="sub">Cấu hình công khai được lưu trong Cloudflare KV.</p>
+      <label for="configEditor">Nội dung JSON</label><textarea id="configEditor" spellcheck="false">{}</textarea>
+      <div class="btnrow"><button id="saveConfig" type="button">Lưu cấu hình</button><button class="secondary" id="reloadConfig" type="button">Tải lại</button></div><div class="message" id="adminMessage"></div>
+    </section>
+  </section>
+  <section id="dns" class="panel dns-panel"><h2>Cấu hình DNS cho iPhone</h2><p class="sub">Cloudflare Public DNS qua HTTPS.</p><div class="notice">Hồ sơ DNS độc lập, không can thiệp tài khoản hoặc quyền thuê bao ứng dụng.</div><div class="btnrow"><button id="downloadProfile">Tải cấu hình iPhone (.mobileconfig)</button></div><div class="message" id="profileMessage"></div></section>
+  <footer class="foot">NHAT DEVICE MANAGER · NHAT207</footer>
 </main>
-
+</div>
 <script>
 "use strict";
 
@@ -420,122 +273,76 @@ function dateFormat(value) {
   return new Date(value).toLocaleString("vi-VN");
 }
 
+const ONLINE_WINDOW_MS = 5 * 60 * 1000;
+
+function getPresence(device) {
+  const lastSeen = device.lastSeen ? new Date(device.lastSeen).getTime() : 0;
+  const valid = Number.isFinite(lastSeen) && lastSeen > 0;
+  return { online: valid && (Date.now() - lastSeen) <= ONLINE_WINDOW_MS };
+}
+
 function renderDevices() {
   const list = $("deviceList");
   list.replaceChildren();
-
   const query = $("deviceSearch").value.trim().toLowerCase();
-
   const filtered = devices.filter(d => {
-    const matchesQuery = [
-      d.id, d.browser, d.os, d.device, d.status
-    ].some(v => String(v || "").toLowerCase().includes(query));
-
-    const matchesFilter =
-      currentFilter === "all" || d.status === currentFilter;
-
+    const matchesQuery = [d.id, d.browser, d.os, d.device, d.status].some(v => String(v || "").toLowerCase().includes(query));
+    const presence = getPresence(d);
+    let matchesFilter = true;
+    if (currentFilter === "online") matchesFilter = presence.online;
+    else if (currentFilter === "offline") matchesFilter = !presence.online;
+    else if (currentFilter === "active") matchesFilter = !["banned", "kicked"].includes(d.status);
+    else if (currentFilter !== "all") matchesFilter = d.status === currentFilter;
     return matchesQuery && matchesFilter;
   });
-
-  if (!filtered.length) {
-    list.textContent = "Không tìm thấy thiết bị phù hợp.";
-    return;
-  }
-
+  document.querySelectorAll(".filterbar button").forEach(b => b.classList.remove("selected"));
+  const activeButton = ({all:"filterAll",online:"filterOnline",offline:"filterOffline",active:"filterActive",kicked:"filterKicked",banned:"filterBanned"})[currentFilter];
+  if (activeButton) $(activeButton).classList.add("selected");
+  if (!filtered.length) { list.textContent = "Không tìm thấy thiết bị phù hợp."; return; }
+  const table = document.createElement("table"); table.className = "device-table";
+  const thead = document.createElement("thead");
+  thead.innerHTML = "<tr><th>Thiết bị</th><th>Trạng thái</th><th>Hoạt động lần cuối</th><th>Quyền truy cập</th><th>Thao tác</th></tr>";
+  const tbody = document.createElement("tbody");
   for (const d of filtered) {
-    const item = document.createElement("article");
-    item.className = "device";
-
-    const head = document.createElement("div");
-    head.className = "device-head";
-
-    const title = document.createElement("div");
-    title.className = "device-title";
-    title.textContent = (d.browser || "Trình duyệt khác") +
-      " · " + (d.os || "Không rõ");
-
-    const status = document.createElement("span");
-    status.className = "pill " +
-      (d.status === "banned" ? "banned" :
-       d.status === "kicked" ? "kicked" : "active");
-
-    status.textContent =
-      d.status === "banned" ? "ĐÃ BAN" :
-      d.status === "kicked" ? "ĐÃ KICK" : "HOẠT ĐỘNG";
-
-    head.append(title, status);
-
-    const meta = document.createElement("div");
-    meta.className = "device-meta";
-    meta.textContent =
-      "UUID: " + d.id +
-      "\nThiết bị: " + (d.device || "Không rõ") +
-      "\nLần đầu: " + dateFormat(d.createdAt) +
-      "\nHoạt động cuối: " + dateFormat(d.lastSeen) +
-      (d.until ? "\nHết hạn kick: " + dateFormat(d.until) : "");
-
-    const actions = document.createElement("div");
-    actions.className = "device-actions";
-
+    const tr = document.createElement("tr");
+    const deviceCell = document.createElement("td");
+    const name = document.createElement("div"); name.className = "device-name"; name.textContent = (d.browser || "Trình duyệt khác") + " · " + (d.os || "Không rõ");
+    const detail = document.createElement("div"); detail.className = "device-sub"; detail.textContent = (d.device || "Thiết bị không rõ") + " · " + (d.id || "");
+    deviceCell.append(name, detail);
+    const presenceCell = document.createElement("td");
+    const online = getPresence(d).online;
+    const presence = document.createElement("span"); presence.className = "presence " + (online ? "is-online" : "is-offline");
+    const dot = document.createElement("i"); dot.className = "presence-dot";
+    const ptext = document.createElement("span"); ptext.textContent = online ? "Online" : "Offline";
+    presence.append(dot, ptext); presenceCell.append(presence);
+    const lastCell = document.createElement("td"); lastCell.className = "last-seen";
+    const last = d.lastSeen ? new Date(d.lastSeen) : null;
+    lastCell.textContent = last && !Number.isNaN(last.getTime()) ? last.toLocaleString("vi-VN") : "Chưa ghi nhận";
+    const first = document.createElement("small"); first.textContent = "Tạo lúc: " + dateFormat(d.createdAt); lastCell.append(first);
+    const accessCell = document.createElement("td");
+    const access = document.createElement("span"); access.className = "pill " + (d.status === "banned" ? "banned" : d.status === "kicked" ? "kicked" : "");
+    access.textContent = d.status === "banned" ? "ĐÃ BAN" : d.status === "kicked" ? "ĐÃ KICK" : "ĐƯỢC PHÉP"; accessCell.append(access);
+    if (d.until) { const expiry = document.createElement("div"); expiry.className = "device-sub"; expiry.textContent = "Hết hạn: " + dateFormat(d.until); accessCell.append(expiry); }
+    const actionCell = document.createElement("td"); const actions = document.createElement("div"); actions.className = "row-actions";
     function addAction(label, action, className) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.className = className || "secondary";
-
+      const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.className = className || "secondary";
       button.addEventListener("click", async () => {
         if (!confirm(label + " thiết bị này?")) return;
-
         button.disabled = true;
-
         try {
-          await api("/api/admin/device/action", {
-            method: "POST",
-            body: JSON.stringify({
-              site: $("deviceSite").value,
-              id: d.id,
-              action
-            })
-          });
-
-          $("deviceMessage").textContent =
-            "Đã thực hiện " + label + " thành công.";
-          $("deviceMessage").className = "message ok";
-
-          await loadDevices();
-        } catch (error) {
-          $("deviceMessage").textContent = error.message;
-          $("deviceMessage").className = "message error";
-          button.disabled = false;
-        }
-      });
-
-      actions.append(button);
+          await api("/api/admin/device/action", {method:"POST",body:JSON.stringify({site:$("deviceSite").value,id:d.id,action})});
+          $("deviceMessage").textContent = "Đã thực hiện " + label + " thành công."; $("deviceMessage").className = "message ok"; await loadDevices();
+        } catch (error) { $("deviceMessage").textContent = error.message; $("deviceMessage").className = "message error"; button.disabled = false; }
+      }); actions.append(button);
     }
-
-    if (d.status === "banned") {
-      addAction("Unban", "unban", "success");
-    } else if (d.status === "kicked") {
-      addAction("Unkick", "unkick", "success");
-      addAction("Ban vĩnh viễn", "ban", "danger");
-    } else {
-      addAction("Kick 15 phút", "kick", "warning");
-      addAction("Ban vĩnh viễn", "ban", "danger");
-    }
-
-    item.append(head, meta, actions);
-    list.append(item);
+    if (d.status === "banned") addAction("Unban", "unban", "success");
+    else if (d.status === "kicked") { addAction("Unkick", "unkick", "success"); addAction("Ban", "ban", "danger"); }
+    else { addAction("Kick 15p", "kick", "warning"); addAction("Ban", "ban", "danger"); }
+    actionCell.append(actions); tr.append(deviceCell,presenceCell,lastCell,accessCell,actionCell); tbody.append(tr);
   }
-
-  if (nextCursor) {
-    const more = document.createElement("button");
-    more.className = "secondary";
-    more.textContent = "Tải thêm thiết bị";
-    more.addEventListener("click", () => loadDevices(true));
-    list.append(more);
-  }
+  table.append(thead,tbody); list.append(table);
+  if (nextCursor) { const more = document.createElement("button"); more.className = "secondary"; more.style.margin = "10px"; more.textContent = "Tải thêm thiết bị"; more.addEventListener("click", () => loadDevices(true)); list.append(more); }
 }
-
 $("refreshDevices").addEventListener("click", () => loadDevices());
 $("deviceSite").addEventListener("change", () => loadDevices());
 $("deviceSearch").addEventListener("input", renderDevices);
@@ -554,6 +361,14 @@ $("filterKicked").addEventListener("click", () => {
 });
 $("filterBanned").addEventListener("click", () => {
   currentFilter = "banned";
+  renderDevices();
+});
+$("filterOnline").addEventListener("click", () => {
+  currentFilter = "online";
+  renderDevices();
+});
+$("filterOffline").addEventListener("click", () => {
+  currentFilter = "offline";
   renderDevices();
 });
 
@@ -627,6 +442,9 @@ $("downloadProfile").addEventListener("click", () => {
 
 loadStatus();
 checkSession();
+setInterval(() => {
+  if (!$("adminCard").classList.contains("hidden") && devices.length) renderDevices();
+}, 30000);
 </script>
 </body>
 </html>
