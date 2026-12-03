@@ -510,22 +510,28 @@ async function doLogout() {
 }
 ["logoutButton","logoutButtonBottom"].forEach(id => { const el = $(id); if (el) el.addEventListener("click", doLogout); });
 
-async function loadDevices(append = false) {
+async function loadDevices(append = false, silent = false) {
   if (loading || !isAdmin) return;
   loading = true;
   const site = $("deviceSite").value, list = $("deviceList");
-  if (!append) { devices = []; nextCursor = null; list.textContent = "Đang tải thiết bị..."; }
+  if (!silent) { devices = []; nextCursor = null; list.textContent = "Đang tải thiết bị..."; }
   try {
-    let path = "/api/admin/devices?site=" + encodeURIComponent(site);
-    if (append && nextCursor) path += "&cursor=" + encodeURIComponent(nextCursor);
-    const data = await api(path);
-    devices = append ? [...devices, ...(data.devices || [])] : (data.devices || []);
-    nextCursor = data.cursor || null;
+    // Lấy hết các trang rồi sắp xếp theo hoạt động gần nhất (worker chỉ sắp xếp trong từng trang)
+    let all = [], cursor = null, pages = 0;
+    do {
+      let path = "/api/admin/devices?site=" + encodeURIComponent(site);
+      if (cursor) path += "&cursor=" + encodeURIComponent(cursor);
+      const data = await api(path);
+      all = all.concat(data.devices || []);
+      cursor = data.cursor || null;
+    } while (cursor && ++pages < 30);
+    all.sort((a, b) => parseTimestamp(b.lastSeen) - parseTimestamp(a.lastSeen));
+    devices = all; nextCursor = null;
     renderDevices(); await loadCounts();
     $("deviceMessage").textContent = "Đã tải " + devices.length + " thiết bị · " + site;
     $("deviceMessage").className = "message ok";
   } catch (error) {
-    list.textContent = "Không thể tải danh sách thiết bị.";
+    if (!silent) list.textContent = "Không thể tải danh sách thiết bị.";
     $("deviceMessage").textContent = error.message; $("deviceMessage").className = "message error";
   } finally { loading = false; }
 }
@@ -654,6 +660,7 @@ function updateClock() { const el = $("liveClock"); if (el) el.textContent = new
 setInterval(updateClock, 1000); updateClock();
 loadStatus(); checkSession();
 setInterval(() => { if (isAdmin && devices.length) renderDevices(); }, 10000);
+setInterval(() => { if (isAdmin && document.visibilityState === "visible") loadDevices(false, true); }, 15000);
 
 (function navSpy() {
   const links = [...document.querySelectorAll(".nav a")];
