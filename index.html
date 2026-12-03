@@ -519,7 +519,8 @@ async function loadDevices(append = false) {
     let path = "/api/admin/devices?site=" + encodeURIComponent(site);
     if (append && nextCursor) path += "&cursor=" + encodeURIComponent(nextCursor);
     const data = await api(path);
-    devices = append ? [...devices, ...(data.devices || [])] : (data.devices || []);
+    const flat = (data.devices || []).map(d => normalizeDevice(d, site));
+    devices = append ? [...devices, ...flat] : flat;
     nextCursor = data.cursor || null;
     renderDevices(); await loadCounts();
     $("deviceMessage").textContent = "Đã tải " + devices.length + " thiết bị · " + site;
@@ -528,6 +529,16 @@ async function loadDevices(append = false) {
     list.textContent = "Không thể tải danh sách thiết bị.";
     $("deviceMessage").textContent = error.message; $("deviceMessage").className = "message error";
   } finally { loading = false; }
+}
+function normalizeDevice(d, site) {
+  const s = (d.sites && d.sites[site]) || {};
+  const now = Date.now();
+  const ban = d.bans && (d.bans.all || d.bans[site]);
+  const kick = d.kicks && d.kicks[site];
+  let status = "active", until = 0;
+  if (ban && (ban.until === 0 || ban.until > now)) { status = "banned"; until = ban.until; }
+  else if (kick && kick.until > now) { status = "kicked"; until = kick.until; }
+  return { ...d, browser: s.browser, os: s.os, device: s.device, firstSeen: s.firstSeen, lastSeen: s.lastSeen, status, until };
 }
 function dateFormat(value) { if (!value) return "Chưa rõ"; return new Date(value).toLocaleString("vi-VN"); }
 const ONLINE_WINDOW_MS = 90 * 1000;
@@ -604,14 +615,22 @@ function renderDevices() {
         if (!confirm(label + " thiết bị này?")) return;
         button.disabled = true;
         try {
-          await api("/api/admin/device/action", {method:"POST",body:JSON.stringify({site:$("deviceSite").value,id:d.id,action})});
+          const payload = {site:$("deviceSite").value,id:d.id,action};
+          if (action === "ban") {
+            const pick = prompt("Thời gian ban:\n1 = 1 giờ\n2 = 1 ngày\n3 = 7 ngày\n0 = vĩnh viễn", "0");
+            if (pick === null) { button.disabled = false; return; }
+            const map = {"1":3600,"2":86400,"3":604800,"0":"forever"};
+            if (!(pick in map)) throw new Error("Lựa chọn không hợp lệ");
+            payload.duration = map[pick];
+          }
+          await api("/api/admin/devices/action", {method:"POST",body:JSON.stringify(payload)});
           $("deviceMessage").textContent = "Đã thực hiện " + label + " thành công."; $("deviceMessage").className = "message ok"; await loadDevices();
         } catch (error) { $("deviceMessage").textContent = error.message; $("deviceMessage").className = "message error"; button.disabled = false; }
       }); actions.append(button);
     }
     if (d.status === "banned") addAction("Unban", "unban", "success");
     else if (d.status === "kicked") { addAction("Unkick", "unkick", "success"); addAction("Ban", "ban", "danger"); }
-    else { addAction("Kick 15p", "kick", "warning"); addAction("Ban", "ban", "danger"); }
+    else { addAction("Kick 5p", "kick", "warning"); addAction("Ban", "ban", "danger"); }
     actionCell.append(actions); tr.append(deviceCell,presenceCell,lastCell,accessCell,actionCell); ["c-dev","c-pres","c-last","c-acc","c-act"].forEach((c,i)=>tr.children[i].classList.add(c)); if (online) tr.classList.add("is-on"); ["","Trạng thái","Lần cuối","Quyền","Thao tác"].forEach((t,i)=>{ if(t) tr.children[i].dataset.label=t; }); tbody.append(tr);
   }
   table.append(thead,tbody); list.append(table);

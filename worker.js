@@ -139,7 +139,7 @@ export default {
     if (url.pathname === "/api/admin/devices/action" && request.method === "POST") {
       let body; try { body=await request.json(); } catch { return response({error:"Invalid JSON"},400); }
       const id=String(body.id||""), action=body.action, site=body.site;
-      if (!validId(id) || !["kick","ban","unban"].includes(action) || !["all",...SITES].includes(site)) return response({error:"Invalid action, site or device ID"},400);
+      if (!validId(id) || !["kick","unkick","ban","unban"].includes(action) || !["all",...SITES].includes(site)) return response({error:"Invalid action, site or device ID"},400);
       const record=await readDevice(env,id);
       if (!record) return response({error:"Device not found"},404);
       if (!record.bans) record.bans={};
@@ -150,6 +150,8 @@ export default {
       if (action==="kick") {
         until=now+5*60*1000;
         for (const s of targets) record.kicks[s]={until,at:now};
+      } else if (action==="unkick") {
+        for (const s of targets) delete record.kicks[s];
       } else if (action==="ban") {
         const duration=body.duration;
         if (duration==="forever") until=0;
