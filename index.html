@@ -1,267 +1,632 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <title>NHAT LOCKET DNS · Admin</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#26344d;--text:#edf3ff;--muted:#91a2bd;--blue:#78aaff;--green:#45d6a0;--red:#ff7777}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3564 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    .wrap{max-width:1100px;margin:auto;padding:25px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3978ed,#8b65ee);font-size:20px}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
-    h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}.muted{color:var(--muted)}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.intro{max-width:700px;margin-bottom:25px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(180deg,#141f35ee,#10192bee);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 18px 60px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-    .statusline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:12px 0}.dot{width:9px;height:9px;border-radius:50%;background:#f6c76b}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.metric{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0b1425}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:18px;margin-top:6px}
-    label{display:block;color:#c6d3e8;font-size:13px;margin:14px 0 7px}input,textarea{width:100%;background:#0a1324;border:1px solid #30415f;border-radius:11px;padding:12px 13px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--blue)}button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(135deg,#3978ed,#765ce5);color:white;font:700 14px inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{background:#1a2942;border:1px solid var(--line)}.message{min-height:22px;margin-top:11px;font-size:13px;color:var(--muted)}.message.error{color:var(--red)}.message.ok{color:var(--green)}.hidden{display:none!important}
-    textarea{min-height:150px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.notice{margin-top:16px;padding:12px 14px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;border-radius:12px;font-size:13px}.foot{text-align:center;color:#70819d;font-size:12px;margin-top:28px}
-    @media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:19px 14px 38px}.card{padding:17px}.top{margin-bottom:28px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>NHAT DEVICE MANAGER</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1020;
+  --panel:#111a2e;
+  --line:#26344d;
+  --text:#edf3ff;
+  --muted:#91a2bd;
+  --blue:#78aaff;
+  --green:#45d6a0;
+  --red:#ff7777;
+  --yellow:#f6c76b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3564 0%,transparent 60%),var(--bg);
+  color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh
+}
+button,input,select,textarea{font:inherit}
+button{
+  border:0;border-radius:10px;padding:11px 15px;
+  background:linear-gradient(135deg,#3978ed,#765ce5);
+  color:white;font-weight:700;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:wait}
+input,select,textarea{
+  width:100%;background:#0a1324;border:1px solid #30415f;
+  border-radius:11px;padding:12px;color:var(--text);outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{display:block;color:#c6d3e8;font-size:13px;margin:13px 0 7px}
+.wrap{max-width:1150px;margin:auto;padding:24px 17px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+  width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#3978ed,#8b65ee);font-size:21px
+}
+.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.1;letter-spacing:-.04em;margin:10px 0}
+h2{font-size:18px;margin:0 0 5px}
+p{margin-top:5px}
+.muted,.sub{color:var(--muted)}
+.intro{max-width:700px;margin-bottom:25px}
+.sub{font-size:13px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{
+  background:linear-gradient(180deg,#141f35ee,#10192bee);
+  border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:0 18px 60px #0002;min-width:0
+}
+.full{grid-column:1/-1}
+.statusline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:12px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.metric{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b1425;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:12px}
+.metric strong{display:block;font-size:18px;margin-top:5px;overflow-wrap:anywhere}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.secondary{background:#1a2942;border:1px solid var(--line)}
+.danger{background:#842e40}
+.success{background:#176b52}
+.warning{background:#72551f}
+.message{min-height:21px;margin-top:10px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.message.error{color:var(--red)}
+.message.ok{color:var(--green)}
+.notice{padding:12px 14px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;border-radius:12px;font-size:13px;margin-top:15px}
+.hidden{display:none!important}
+.device-list{display:grid;gap:11px;margin-top:15px}
+.device{
+  background:#0b1425;border:1px solid var(--line);
+  border-radius:13px;padding:15px;min-width:0
+}
+.device-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.device-title{font-weight:750}
+.device-meta{font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px;overflow-wrap:anywhere;white-space:pre-line}
+.uuid{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:#26344d;color:#cbd8ee}
+.pill.active{background:#164936;color:#7bf0bd}
+.pill.kicked{background:#59431d;color:#ffda82}
+.pill.banned{background:#642b37;color:#ff9eaa}
+.device-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.device-actions button{font-size:12px;padding:8px 11px}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:9px}
+textarea{min-height:130px;resize:vertical;font:13px/1.5 ui-monospace,monospace}
+.foot{text-align:center;color:#70819d;font-size:12px;margin-top:30px}
+@media(max-width:720px){
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wrap{padding:18px 13px 35px}
+ .card{padding:16px}
+ .top{margin-bottom:25px}
+ .search-row{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <main class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">N</div><div>NHAT LOCKET DNS<div class="muted" style="font-size:11px;font-weight:500">ADMIN CONSOLE</div></div></div>
-    <div class="tag">CONTROL PANEL · v0.2</div>
-  </header>
 
-  <section class="intro">
-    <div class="eyebrow">DNS service management</div>
-    <h1>Quản lý dịch vụ<br>từ một nơi.</h1>
-    <p class="muted">Bảng điều khiển quản trị độc lập NHAT LOCKET DNS. Đăng nhập để xem và quản lý cấu hình dịch vụ.</p>
-  </section>
+<header class="top">
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      NHAT DEVICE MANAGER
+      <div class="muted" style="font-size:11px;font-weight:500">ADMIN CONTROL PANEL</div>
+    </div>
+  </div>
+  <div class="tag">VERSION 2.0.0</div>
+</header>
 
-  <section class="grid">
-    <article class="card">
-      <h2>Tình trạng hệ thống</h2>
-      <p class="sub">Thông tin đọc trực tiếp từ Cloudflare Worker.</p>
-      <div class="statusline"><span class="dot" id="statusDot"></span><span id="statusText">Đang kiểm tra kết nối…</span></div>
-      <div class="metrics">
-        <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
-        <div class="metric"><small>Database KV</small><strong id="database">—</strong></div>
-        <div class="metric"><small>Admin API</small><strong id="admin">—</strong></div>
-        <div class="metric"><small>DNS-over-HTTPS</small><strong id="doh">—</strong></div>
-      </div>
-      <div class="notice">DNS-over-HTTPS hiện chưa được cấu hình. Trang quản trị này không mở khóa hoặc cấp quyền Locket Gold; đây là dự án quản lý cấu hình DNS độc lập.</div>
-    </article>
+<section class="intro">
+  <div class="eyebrow">Device management system</div>
+  <h1>Quản lý thiết bị<br>từ một nơi.</h1>
+  <p class="muted">Bảng điều khiển tập trung cho VAICANHO và TKBTEST.</p>
+</section>
 
-    <article class="card" id="loginCard">
-      <h2>Đăng nhập quản trị</h2>
-      <p class="sub">Sử dụng mật khẩu Admin đã lưu trong Cloudflare Worker.</p>
-      <form id="loginForm">
-        <label for="password">Mật khẩu Admin</label>
-        <input id="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="Nhập mật khẩu quản trị">
-        <div class="btnrow"><button id="loginButton" type="submit">Đăng nhập</button></div>
-      </form>
-      <div class="message" id="loginMessage" role="status"></div>
-    </article>
+<section class="grid">
 
-    <article class="card hidden" id="adminCard" style="grid-column:1/-1">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div><h2>Khu vực quản trị</h2><p class="sub" style="margin-bottom:0">Phiên đăng nhập được lưu trong tab hiện tại và hết hạn sau 4 giờ.</p></div>
-        <button class="secondary" id="logoutButton" type="button">Đăng xuất</button>
-      </div>
-      <div class="metrics">
-        <div class="metric"><small>Trạng thái phiên</small><strong id="sessionState">Đã xác thực</strong></div>
-        <div class="metric"><small>Số thiết bị</small><strong id="deviceCount">Chưa có dữ liệu</strong></div>
-      </div>
-      <div style="margin-top:22px">
-        <h2>Cấu hình dịch vụ</h2>
-        <p class="sub">Dữ liệu lưu trong Cloudflare KV. Chỉ lưu cấu hình công khai, không lưu mật khẩu hoặc khóa bí mật ở đây.</p>
-        <label for="configEditor">Nội dung cấu hình JSON</label>
-        <textarea id="configEditor" spellcheck="false">{}</textarea>
-        <div class="btnrow"><button id="saveConfig" type="button">Lưu cấu hình</button><button class="secondary" id="reloadConfig" type="button">Tải lại</button></div>
-        <div class="message" id="adminMessage" role="status"></div>
-      </div>
-    </article>
-  </section>
-  <section class="card" style="margin-top:16px">
-    <h2>Cấu hình DNS cho iPhone</h2>
-    <p class="sub">Tải hồ sơ DNS-over-HTTPS tiêu chuẩn sử dụng Cloudflare Public DNS. Hồ sơ không cài chứng chỉ CA gốc và không can thiệp quyền thuê bao của ứng dụng.</p>
-    <div class="notice">Khi cài, iPhone sẽ sử dụng DNS mã hóa qua Cloudflare. Đây là dịch vụ DNS công cộng độc lập, không phải máy chủ NHAT LOCKET DNS và không mở khóa Locket Gold.</div>
-    <div class="btnrow"><button id="downloadProfile" type="button">Tải cấu hình iPhone (.mobileconfig)</button></div>
-    <div class="message" id="profileMessage" role="status"></div>
-  </section>
-  <footer class="foot">NHAT LOCKET DNS · Independent DNS configuration project</footer>
+<article class="card">
+  <h2>Tình trạng hệ thống</h2>
+  <p class="sub">Kết nối trực tiếp Cloudflare Worker.</p>
+  <div class="statusline">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Đang kiểm tra...</span>
+  </div>
+  <div class="metrics">
+    <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
+    <div class="metric"><small>KV Database</small><strong id="database">—</strong></div>
+    <div class="metric"><small>Admin API</small><strong id="admin">—</strong></div>
+    <div class="metric"><small>Version</small><strong id="version">—</strong></div>
+  </div>
+</article>
+
+<article class="card" id="loginCard">
+  <h2>Đăng nhập quản trị</h2>
+  <p class="sub">Sử dụng mật khẩu Admin trên Cloudflare.</p>
+  <form id="loginForm">
+    <label for="password">Mật khẩu Admin</label>
+    <input id="password" type="password" maxlength="256" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+    <div class="btnrow">
+      <button id="loginButton" type="submit">Đăng nhập</button>
+    </div>
+  </form>
+  <div class="message" id="loginMessage"></div>
+</article>
+
+<section class="card full hidden" id="adminCard">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <h2>Khu vực quản trị</h2>
+      <p class="sub">Phiên quản trị có hiệu lực 4 giờ.</p>
+    </div>
+    <button class="secondary" id="logoutButton">Đăng xuất</button>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><small>Tổng thiết bị</small><strong id="totalDevices">—</strong></div>
+    <div class="metric"><small>VAICANHO</small><strong id="countVaicanho">—</strong></div>
+    <div class="metric"><small>TKBTEST</small><strong id="countTkbtest">—</strong></div>
+    <div class="metric"><small>Trạng thái</small><strong style="color:var(--green)">Online</strong></div>
+  </div>
+
+  <div style="margin-top:25px">
+    <h2>Quản lý thiết bị</h2>
+    <p class="sub">Chọn website để xem và quản lý thiết bị riêng biệt.</p>
+
+    <label for="deviceSite">Website</label>
+    <select id="deviceSite">
+      <option value="vaicanho">VAICANHO</option>
+      <option value="tkbtest">TKBTEST</option>
+    </select>
+
+    <label for="deviceSearch">Tìm kiếm thiết bị</label>
+    <div class="search-row">
+      <input id="deviceSearch" placeholder="UUID, trình duyệt, hệ điều hành...">
+      <button id="refreshDevices" type="button">Làm mới</button>
+    </div>
+
+    <div class="btnrow">
+      <button class="secondary" id="filterAll" type="button">Tất cả</button>
+      <button class="secondary" id="filterActive" type="button">Hoạt động</button>
+      <button class="secondary" id="filterKicked" type="button">Đã kick</button>
+      <button class="secondary" id="filterBanned" type="button">Đã ban</button>
+    </div>
+
+    <div class="message" id="deviceMessage"></div>
+    <div class="device-list" id="deviceList">Chưa tải danh sách.</div>
+  </div>
+
+  <div style="margin-top:30px">
+    <h2>Cấu hình dịch vụ</h2>
+    <p class="sub">Cấu hình công khai được lưu trong Cloudflare KV.</p>
+    <label for="configEditor">Nội dung JSON</label>
+    <textarea id="configEditor" spellcheck="false">{}</textarea>
+    <div class="btnrow">
+      <button id="saveConfig" type="button">Lưu cấu hình</button>
+      <button class="secondary" id="reloadConfig" type="button">Tải lại</button>
+    </div>
+    <div class="message" id="adminMessage"></div>
+  </div>
+</section>
+
+<section class="card full">
+  <h2>Cấu hình DNS cho iPhone</h2>
+  <p class="sub">Cloudflare Public DNS qua HTTPS.</p>
+  <div class="notice">Hồ sơ DNS độc lập, không can thiệp tài khoản hoặc quyền thuê bao ứng dụng.</div>
+  <div class="btnrow">
+    <button id="downloadProfile">Tải cấu hình iPhone (.mobileconfig)</button>
+  </div>
+  <div class="message" id="profileMessage"></div>
+</section>
+
+</section>
+<footer class="foot">NHAT DEVICE MANAGER · NHAT207</footer>
 </main>
 
 <script>
-  const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
-  const TOKEN_KEY = "nhat_locket_dns_session";
-  const $ = id => document.getElementById(id);
-  const token = () => sessionStorage.getItem(TOKEN_KEY) || "";
-  const pretty = value => value === "online" || value === "connected" ? "Hoạt động" : value === "configured" ? "Sẵn sàng" : value || "Chưa cấu hình";
+"use strict";
 
-  async function api(path, options = {}) {
-    const headers = { Accept: "application/json", ...(options.headers || {}) };
-    if (options.body) headers["Content-Type"] = "application/json";
-    if (options.auth !== false && token()) headers.Authorization = "Bearer " + token();
-    const response = await fetch(API + path, { ...options, headers });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
-    return data;
+const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
+const TOKEN_KEY = "nhat_locket_dns_session";
+const $ = id => document.getElementById(id);
+const token = () => sessionStorage.getItem(TOKEN_KEY) || "";
+
+let devices = [];
+let currentFilter = "all";
+let nextCursor = null;
+let loading = false;
+
+async function api(path, options = {}) {
+  const headers = {
+    Accept: "application/json",
+    ...(options.headers || {})
+  };
+
+  if (options.body) headers["Content-Type"] = "application/json";
+  if (options.auth !== false && token()) {
+    headers.Authorization = "Bearer " + token();
   }
 
-  async function loadStatus() {
-    try {
-      const data = await api("/api/status", { auth: false });
-      const s = data.services || {};
-      $("backend").textContent = pretty(s.backend);
-      $("database").textContent = pretty(s.database);
-      $("admin").textContent = pretty(s.admin);
-      $("doh").textContent = pretty(s.doh);
-      $("statusText").textContent = "Đã kết nối · phiên bản " + (data.version || "—");
-      $("statusDot").style.background = "var(--green)";
-    } catch {
-      $("statusText").textContent = "Không kết nối được Worker";
-      $("statusDot").style.background = "var(--red)";
-    }
-  }
-
-  function showAdmin(visible) {
-    $("loginCard").classList.toggle("hidden", visible);
-    $("adminCard").classList.toggle("hidden", !visible);
-  }
-
-  async function loadAdminData() {
-    const [configResult, countResult] = await Promise.allSettled([
-      api("/api/admin/config"),
-      api("/api/admin/device/count")
-    ]);
-    if (configResult.status === "fulfilled") {
-      $("configEditor").value = JSON.stringify(configResult.value, null, 2);
-    } else {
-      $("adminMessage").textContent = "Không tải được cấu hình: " + configResult.reason.message;
-      $("adminMessage").className = "message error";
-    }
-    if (countResult.status === "fulfilled") {
-      $("deviceCount").textContent = countResult.value.total ?? 0;
-    } else {
-      $("deviceCount").textContent = "Chưa có dữ liệu";
-    }
-  }
-
-  async function checkSession() {
-    if (!token()) return showAdmin(false);
-    try {
-      await api("/api/session");
-      showAdmin(true);
-      await loadAdminData();
-    } catch {
-      sessionStorage.removeItem(TOKEN_KEY);
-      showAdmin(false);
-    }
-  }
-
-  $("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = $("loginButton");
-    const message = $("loginMessage");
-    button.disabled = true;
-    message.className = "message";
-    message.textContent = "Đang xác thực…";
-    try {
-      const result = await api("/api/login", {
-        method: "POST",
-        auth: false,
-        body: JSON.stringify({ password: $("password").value })
-      });
-      sessionStorage.setItem(TOKEN_KEY, result.token);
-      $("password").value = "";
-      message.textContent = "";
-      showAdmin(true);
-      await loadAdminData();
-    } catch (error) {
-      message.textContent = error.message;
-      message.className = "message error";
-    } finally {
-      button.disabled = false;
-    }
+  const response = await fetch(API + path, {
+    ...options,
+    headers,
+    cache: "no-store"
   });
 
-  $("logoutButton").addEventListener("click", async () => {
-    try { await api("/api/logout", { method: "POST" }); } catch {}
-    sessionStorage.removeItem(TOKEN_KEY);
-    $("adminMessage").textContent = "";
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || ("HTTP " + response.status));
+  }
+  return data;
+}
+
+function pretty(value) {
+  return value === "online" || value === "connected" ? "Hoạt động" :
+    value === "configured" ? "Sẵn sàng" :
+    value || "Chưa cấu hình";
+}
+
+async function loadStatus() {
+  try {
+    const data = await api("/api/status", { auth: false });
+    const s = data.services || {};
+
+    $("backend").textContent = pretty(s.backend);
+    $("database").textContent = pretty(s.database);
+    $("admin").textContent = pretty(s.admin);
+    $("version").textContent = data.version || "—";
+
+    $("statusText").textContent =
+      "Đã kết nối · phiên bản " + (data.version || "—");
+    $("statusDot").style.background = "var(--green)";
+  } catch {
+    $("statusText").textContent = "Không kết nối được Worker";
+    $("statusDot").style.background = "var(--red)";
+  }
+}
+
+function showAdmin(visible) {
+  $("loginCard").classList.toggle("hidden", visible);
+  $("adminCard").classList.toggle("hidden", !visible);
+}
+
+async function loadConfig() {
+  try {
+    const data = await api("/api/admin/config");
+    $("configEditor").value = JSON.stringify(data, null, 2);
+    $("adminMessage").textContent = "Đã tải cấu hình.";
+    $("adminMessage").className = "message ok";
+  } catch (error) {
+    $("adminMessage").textContent = error.message;
+    $("adminMessage").className = "message error";
+  }
+}
+
+async function loadCounts() {
+  try {
+    const data = await api("/api/admin/device/count");
+    $("totalDevices").textContent = data.total ?? 0;
+    $("countVaicanho").textContent = data.counts?.vaicanho ?? 0;
+    $("countTkbtest").textContent = data.counts?.tkbtest ?? 0;
+  } catch (error) {
+    $("totalDevices").textContent = "—";
+    console.error(error);
+  }
+}
+
+async function checkSession() {
+  if (!token()) {
     showAdmin(false);
-  });
+    return;
+  }
 
-  $("reloadConfig").addEventListener("click", loadAdminData);
+  try {
+    await api("/api/session");
+    showAdmin(true);
+    await Promise.all([loadCounts(), loadConfig()]);
+    await loadDevices();
+  } catch {
+    sessionStorage.removeItem(TOKEN_KEY);
+    showAdmin(false);
+  }
+}
 
-  $("saveConfig").addEventListener("click", async () => {
-    const message = $("adminMessage");
-    try {
-      const config = JSON.parse($("configEditor").value);
-      await api("/api/admin/config", { method: "POST", body: JSON.stringify(config) });
-      message.textContent = "Đã lưu cấu hình vào KV.";
-      message.className = "message ok";
-    } catch (error) {
-      message.textContent = "Không thể lưu: " + error.message;
-      message.className = "message error";
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("loginButton");
+  const message = $("loginMessage");
+
+  button.disabled = true;
+  message.textContent = "Đang xác thực...";
+  message.className = "message";
+
+  try {
+    const result = await api("/api/login", {
+      method: "POST",
+      auth: false,
+      body: JSON.stringify({
+        password: $("password").value
+      })
+    });
+
+    sessionStorage.setItem(TOKEN_KEY, result.token);
+    $("password").value = "";
+    message.textContent = "Đăng nhập thành công.";
+    message.className = "message ok";
+
+    showAdmin(true);
+    await Promise.all([loadCounts(), loadConfig()]);
+    await loadDevices();
+  } catch (error) {
+    message.textContent = error.message;
+    message.className = "message error";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  try {
+    await api("/api/logout", { method: "POST" });
+  } catch {}
+
+  sessionStorage.removeItem(TOKEN_KEY);
+  showAdmin(false);
+});
+
+async function loadDevices(append = false) {
+  if (loading) return;
+  loading = true;
+
+  const site = $("deviceSite").value;
+  const list = $("deviceList");
+
+  if (!append) {
+    devices = [];
+    nextCursor = null;
+    list.textContent = "Đang tải thiết bị...";
+  }
+
+  try {
+    let path = "/api/admin/devices?site=" + encodeURIComponent(site);
+    if (append && nextCursor) {
+      path += "&cursor=" + encodeURIComponent(nextCursor);
     }
+
+    const data = await api(path);
+    devices = append ? [...devices, ...(data.devices || [])] : (data.devices || []);
+    nextCursor = data.cursor || null;
+
+    renderDevices();
+    await loadCounts();
+
+    $("deviceMessage").textContent =
+      "Đã tải " + devices.length + " thiết bị · " + site;
+    $("deviceMessage").className = "message ok";
+  } catch (error) {
+    list.textContent = "Không thể tải danh sách thiết bị.";
+    $("deviceMessage").textContent = error.message;
+    $("deviceMessage").className = "message error";
+  } finally {
+    loading = false;
+  }
+}
+
+function dateFormat(value) {
+  if (!value) return "Chưa rõ";
+  return new Date(value).toLocaleString("vi-VN");
+}
+
+function renderDevices() {
+  const list = $("deviceList");
+  list.replaceChildren();
+
+  const query = $("deviceSearch").value.trim().toLowerCase();
+
+  const filtered = devices.filter(d => {
+    const matchesQuery = [
+      d.id, d.browser, d.os, d.device, d.status
+    ].some(v => String(v || "").toLowerCase().includes(query));
+
+    const matchesFilter =
+      currentFilter === "all" || d.status === currentFilter;
+
+    return matchesQuery && matchesFilter;
   });
 
-  $("downloadProfile").addEventListener("click", () => {
-    const profile = `<?xml version="1.0" encoding="UTF-8"?>
+  if (!filtered.length) {
+    list.textContent = "Không tìm thấy thiết bị phù hợp.";
+    return;
+  }
+
+  for (const d of filtered) {
+    const item = document.createElement("article");
+    item.className = "device";
+
+    const head = document.createElement("div");
+    head.className = "device-head";
+
+    const title = document.createElement("div");
+    title.className = "device-title";
+    title.textContent = (d.browser || "Trình duyệt khác") +
+      " · " + (d.os || "Không rõ");
+
+    const status = document.createElement("span");
+    status.className = "pill " +
+      (d.status === "banned" ? "banned" :
+       d.status === "kicked" ? "kicked" : "active");
+
+    status.textContent =
+      d.status === "banned" ? "ĐÃ BAN" :
+      d.status === "kicked" ? "ĐÃ KICK" : "HOẠT ĐỘNG";
+
+    head.append(title, status);
+
+    const meta = document.createElement("div");
+    meta.className = "device-meta";
+    meta.textContent =
+      "UUID: " + d.id +
+      "\nThiết bị: " + (d.device || "Không rõ") +
+      "\nLần đầu: " + dateFormat(d.createdAt) +
+      "\nHoạt động cuối: " + dateFormat(d.lastSeen) +
+      (d.until ? "\nHết hạn kick: " + dateFormat(d.until) : "");
+
+    const actions = document.createElement("div");
+    actions.className = "device-actions";
+
+    function addAction(label, action, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.className = className || "secondary";
+
+      button.addEventListener("click", async () => {
+        if (!confirm(label + " thiết bị này?")) return;
+
+        button.disabled = true;
+
+        try {
+          await api("/api/admin/device/action", {
+            method: "POST",
+            body: JSON.stringify({
+              site: $("deviceSite").value,
+              id: d.id,
+              action
+            })
+          });
+
+          $("deviceMessage").textContent =
+            "Đã thực hiện " + label + " thành công.";
+          $("deviceMessage").className = "message ok";
+
+          await loadDevices();
+        } catch (error) {
+          $("deviceMessage").textContent = error.message;
+          $("deviceMessage").className = "message error";
+          button.disabled = false;
+        }
+      });
+
+      actions.append(button);
+    }
+
+    if (d.status === "banned") {
+      addAction("Unban", "unban", "success");
+    } else if (d.status === "kicked") {
+      addAction("Unkick", "unkick", "success");
+      addAction("Ban vĩnh viễn", "ban", "danger");
+    } else {
+      addAction("Kick 15 phút", "kick", "warning");
+      addAction("Ban vĩnh viễn", "ban", "danger");
+    }
+
+    item.append(head, meta, actions);
+    list.append(item);
+  }
+
+  if (nextCursor) {
+    const more = document.createElement("button");
+    more.className = "secondary";
+    more.textContent = "Tải thêm thiết bị";
+    more.addEventListener("click", () => loadDevices(true));
+    list.append(more);
+  }
+}
+
+$("refreshDevices").addEventListener("click", () => loadDevices());
+$("deviceSite").addEventListener("change", () => loadDevices());
+$("deviceSearch").addEventListener("input", renderDevices);
+
+$("filterAll").addEventListener("click", () => {
+  currentFilter = "all";
+  renderDevices();
+});
+$("filterActive").addEventListener("click", () => {
+  currentFilter = "active";
+  renderDevices();
+});
+$("filterKicked").addEventListener("click", () => {
+  currentFilter = "kicked";
+  renderDevices();
+});
+$("filterBanned").addEventListener("click", () => {
+  currentFilter = "banned";
+  renderDevices();
+});
+
+$("reloadConfig").addEventListener("click", loadConfig);
+
+$("saveConfig").addEventListener("click", async () => {
+  const message = $("adminMessage");
+
+  try {
+    const config = JSON.parse($("configEditor").value);
+
+    await api("/api/admin/config", {
+      method: "POST",
+      body: JSON.stringify(config)
+    });
+
+    message.textContent = "Đã lưu cấu hình vào KV.";
+    message.className = "message ok";
+  } catch (error) {
+    message.textContent = "Không thể lưu: " + error.message;
+    message.className = "message error";
+  }
+});
+
+$("downloadProfile").addEventListener("click", () => {
+  const profile = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>PayloadContent</key>
-  <array>
-    <dict>
-      <key>DNSSettings</key>
-      <dict>
-        <key>DNSProtocol</key>
-        <string>HTTPS</string>
-        <key>ServerURL</key>
-        <string>https://cloudflare-dns.com/dns-query</string>
-      </dict>
-      <key>PayloadDescription</key>
-      <string>Encrypted DNS using Cloudflare Public DNS. No root certificate is installed.</string>
-      <key>PayloadDisplayName</key>
-      <string>NHAT DNS - Cloudflare DoH</string>
-      <key>PayloadIdentifier</key>
-      <string>vn.nhat207.nhatdns.cloudflare.doh</string>
-      <key>PayloadType</key>
-      <string>com.apple.dnsSettings.managed</string>
-      <key>PayloadUUID</key>
-      <string>8A2E90D1-56C8-4A73-9D0E-5E0B8F6A12C4</string>
-      <key>PayloadVersion</key>
-      <integer>1</integer>
-    </dict>
-  </array>
-  <key>PayloadDescription</key>
-  <string>Standard encrypted DNS profile for iPhone. Does not grant app subscriptions or premium entitlements.</string>
-  <key>PayloadDisplayName</key>
-  <string>NHAT LOCKET DNS</string>
-  <key>PayloadIdentifier</key>
-  <string>vn.nhat207.nhatdns.profile</string>
-  <key>PayloadOrganization</key>
-  <string>NHAT LOCKET DNS</string>
-  <key>PayloadRemovalDisallowed</key>
-  <false/>
-  <key>PayloadType</key>
-  <string>Configuration</string>
-  <key>PayloadUUID</key>
-  <string>3D99E4C2-1D7A-4E91-8F10-6A22B7C5D830</string>
-  <key>PayloadVersion</key>
-  <integer>1</integer>
+<key>PayloadContent</key>
+<array>
+<dict>
+<key>DNSSettings</key>
+<dict>
+<key>DNSProtocol</key><string>HTTPS</string>
+<key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
+</dict>
+<key>PayloadDescription</key><string>Cloudflare encrypted DNS.</string>
+<key>PayloadDisplayName</key><string>NHAT DNS - Cloudflare DoH</string>
+<key>PayloadIdentifier</key><string>vn.nhat207.nhatdns.cloudflare.doh</string>
+<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+<key>PayloadUUID</key><string>8A2E90D1-56C8-4A73-9D0E-5E0B8F6A12C4</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict>
+</array>
+<key>PayloadDescription</key><string>Standard encrypted DNS profile.</string>
+<key>PayloadDisplayName</key><string>NHAT DNS</string>
+<key>PayloadIdentifier</key><string>vn.nhat207.nhatdns.profile</string>
+<key>PayloadOrganization</key><string>NHAT DEVICE MANAGER</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>3D99E4C2-1D7A-4E91-8F10-6A22B7C5D830</string>
+<key>PayloadVersion</key><integer>1</integer>
 </dict>
 </plist>`;
-    const blob = new Blob([profile], { type: "application/x-apple-aspen-config" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "NHAT-LOCKET-DNS.mobileconfig";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    $("profileMessage").textContent = "Đã tạo hồ sơ DNS tiêu chuẩn. Hãy kiểm tra nội dung trước khi cài.";
-    $("profileMessage").className = "message ok";
+
+  const blob = new Blob([profile], {
+    type: "application/x-apple-aspen-config"
   });
 
-  loadStatus();
-  checkSession();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "NHAT-LOCKET-DNS.mobileconfig";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  $("profileMessage").textContent = "Đã tạo hồ sơ DNS.";
+  $("profileMessage").className = "message ok";
+});
+
+loadStatus();
+checkSession();
 </script>
 </body>
 </html>
