@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>NHAT LOCKET DNS · Admin</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--panel2:#0e1729;--line:#26344d;--text:#edf3ff;--muted:#91a2bd;--blue:#6ea8fe;--green:#45d6a0;--amber:#f6c76b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3564 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3978ed,#8b65ee);box-shadow:0 8px 30px #3978ed44;font-size:20px}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+    .hero{max-width:720px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}.hero p{color:var(--muted);font-size:16px;max-width:620px}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(180deg,#141f35ee,#10192bee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0002}.card h2{font-size:17px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px currentColor}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.metric{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b1425}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:21px;margin-top:7px}.actions{display:grid;gap:10px;margin-top:20px}.action{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;border:1px solid var(--line);border-radius:13px;color:var(--text);text-decoration:none;background:#0b1425}.action span:last-child{color:var(--muted)}
+    .notice{margin-top:18px;border:1px solid #705a2d;background:#2a2417;color:#f6d99b;padding:13px 15px;border-radius:13px;font-size:13px}.foot{margin-top:28px;color:#70819d;font-size:12px;text-align:center}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.top{margin-bottom:32px}.wrap{padding:20px 15px 40px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">N</div><div>NHAT LOCKET DNS<div style="font-size:11px;color:var(--muted);font-weight:500">ADMIN CONSOLE</div></div></div>
+      <div class="tag">CONTROL PANEL · v0.1</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">DNS service management</div>
+      <h1>Quản lý dịch vụ<br>từ một nơi.</h1>
+      <p>Bảng điều khiển quản trị NHAT LOCKET DNS. Theo dõi trạng thái backend, cấu hình dịch vụ và quản lý thiết bị sau khi các API bảo mật được triển khai.</p>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <h2>Tình trạng hệ thống</h2>
+        <p class="sub">Dữ liệu đọc trực tiếp từ Cloudflare Worker.</p>
+        <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Đang kiểm tra kết nối…</span></div>
+        <div class="metrics">
+          <div class="metric"><small>Backend</small><strong id="backend">—</strong></div>
+          <div class="metric"><small>Database KV</small><strong id="database">—</strong></div>
+          <div class="metric"><small>Admin API</small><strong id="admin">Chưa bật</strong></div>
+          <div class="metric"><small>DNS-over-HTTPS</small><strong id="doh">Chưa cấu hình</strong></div>
+        </div>
+        <div class="notice">Giai đoạn hiện tại: giao diện nền đã tạo. Chức năng đăng nhập và thao tác quản trị sẽ chỉ được bật sau khi hoàn tất API xác thực ở Worker; không đặt mật khẩu hoặc Secret trong mã website công khai.</div>
+      </article>
+      <aside class="card">
+        <h2>Khu vực quản trị</h2>
+        <p class="sub">Các mục sẽ được mở sau khi xác thực được triển khai.</p>
+        <div class="actions">
+          <div class="action"><span>⌂ &nbsp; Tổng quan</span><span>Đang xây dựng</span></div>
+          <div class="action"><span>▣ &nbsp; Thiết bị</span><span>Đang xây dựng</span></div>
+          <div class="action"><span>⌁ &nbsp; Cấu hình DNS</span><span>Đang xây dựng</span></div>
+          <div class="action"><span>⇩ &nbsp; Hồ sơ cấu hình</span><span>Đang xây dựng</span></div>
+          <div class="action"><span>⚙ &nbsp; Cài đặt</span><span>Đang xây dựng</span></div>
+        </div>
+      </aside>
+    </section>
+    <footer class="foot">NHAT LOCKET DNS · Independent DNS configuration project</footer>
+  </main>
+  <script>
+    const API = "https://nhatdnsloket.nhatnguyenphi2k7.workers.dev";
+    const pretty = value => value === "online" || value === "connected" ? "Hoạt động" : value || "Chưa cấu hình";
+    async function loadStatus(){
+      try{
+        const res = await fetch(API + "/api/status", {headers:{Accept:"application/json"}});
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const services = data.services || {};
+        document.getElementById("backend").textContent = pretty(services.backend);
+        document.getElementById("database").textContent = pretty(services.database);
+        document.getElementById("admin").textContent = pretty(services.admin);
+        document.getElementById("doh").textContent = pretty(services.doh);
+        document.getElementById("statusText").textContent = "Đã kết nối · phiên bản " + (data.version || "—");
+        document.getElementById("statusDot").style.background = "#45d6a0";
+      }catch(error){
+        document.getElementById("statusText").textContent = "Không kết nối được Worker";
+        document.getElementById("statusDot").style.background = "#ff7474";
+      }
+    }
+    loadStatus();
+  </script>
+</body>
+</html>
