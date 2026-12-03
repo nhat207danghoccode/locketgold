@@ -74,6 +74,13 @@
       </div>
     </article>
   </section>
+  <section class="card" style="margin-top:16px">
+    <h2>Cấu hình DNS cho iPhone</h2>
+    <p class="sub">Tải hồ sơ DNS-over-HTTPS tiêu chuẩn sử dụng Cloudflare Public DNS. Hồ sơ không cài chứng chỉ CA gốc và không can thiệp quyền thuê bao của ứng dụng.</p>
+    <div class="notice">Khi cài, iPhone sẽ sử dụng DNS mã hóa qua Cloudflare. Đây là dịch vụ DNS công cộng độc lập, không phải máy chủ NHAT LOCKET DNS và không mở khóa Locket Gold.</div>
+    <div class="btnrow"><button id="downloadProfile" type="button">Tải cấu hình iPhone (.mobileconfig)</button></div>
+    <div class="message" id="profileMessage" role="status"></div>
+  </section>
   <footer class="foot">NHAT LOCKET DNS · Independent DNS configuration project</footer>
 </main>
 
@@ -191,6 +198,66 @@
       message.textContent = "Không thể lưu: " + error.message;
       message.className = "message error";
     }
+  });
+
+  $("downloadProfile").addEventListener("click", () => {
+    const profile = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerURL</key>
+        <string>https://cloudflare-dns.com/dns-query</string>
+      </dict>
+      <key>PayloadDescription</key>
+      <string>Encrypted DNS using Cloudflare Public DNS. No root certificate is installed.</string>
+      <key>PayloadDisplayName</key>
+      <string>NHAT DNS - Cloudflare DoH</string>
+      <key>PayloadIdentifier</key>
+      <string>vn.nhat207.nhatdns.cloudflare.doh</string>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key>
+      <string>8A2E90D1-56C8-4A73-9D0E-5E0B8F6A12C4</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>Standard encrypted DNS profile for iPhone. Does not grant app subscriptions or premium entitlements.</string>
+  <key>PayloadDisplayName</key>
+  <string>NHAT LOCKET DNS</string>
+  <key>PayloadIdentifier</key>
+  <string>vn.nhat207.nhatdns.profile</string>
+  <key>PayloadOrganization</key>
+  <string>NHAT LOCKET DNS</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>3D99E4C2-1D7A-4E91-8F10-6A22B7C5D830</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>`;
+    const blob = new Blob([profile], { type: "application/x-apple-aspen-config" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "NHAT-LOCKET-DNS.mobileconfig";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    $("profileMessage").textContent = "Đã tạo hồ sơ DNS tiêu chuẩn. Hãy kiểm tra nội dung trước khi cài.";
+    $("profileMessage").className = "message ok";
   });
 
   loadStatus();
