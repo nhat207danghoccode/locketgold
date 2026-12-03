@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadDisplayName</key>
+	<string>Locket Gold VIP – Nguyễn Phi Nhật</string>
+	<key>PayloadDescription</key>
+	<string>Hồ sơ DNS và chứng chỉ dùng chung cho Locket. Bản hiển thị cá nhân hóa: Nguyễn Phi Nhật. Sau khi cài, chỉ bật tin cậy chứng chỉ nếu bạn thực sự tin tưởng nhà cung cấp chứng chỉ và máy chủ DNS trong hồ sơ.</string>
+	<key>PayloadIdentifier</key>
+	<string>net.lunakey.locket.vip.shared</string>
+	<key>PayloadOrganization</key>
+	<string>Nguyễn Phi Nhật</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>F7050995-7867-5351-9B12-2C5436F74FD6</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.security.root</string>
+			<key>PayloadIdentifier</key>
+			<string>net.lunakey.locket.vip.shared.ca</string>
+			<key>PayloadUUID</key>
+			<string>1BE5645B-5331-52FF-905F-48942A570490</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>Chứng chỉ CA LunaKey.Net</string>
+			<key>PayloadCertificateFileName</key>
+			<string>MyPrivateCA.der</string>
+			<key>PayloadContent</key>
+			<data>
+			MIIDSDCCAjCgAwIBAgIUaumFnIZO9wdw/U1hrMDZmAtSRcIwDQYJ
+			KoZIhvcNAQELBQAwPDELMAkGA1UEBhMCVk4xFTATBgNVBAoMDE15
+			IExvY2FsIExhYjEWMBQGA1UEAwwNTXkgUHJpdmF0ZSBDQTAeFw0y
+			NjEwMDEwNTM4MzJaFw0zNjA5MjgwNTM4MzJaMDwxCzAJBgNVBAYT
+			AlZOMRUwEwYDVQQKDAxNeSBMb2NhbCBMYWIxFjAUBgNVBAMMDU15
+			IFByaXZhdGUgQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+			AoIBAQDFqRpZlXZxmi1AojTSl3UU9/aPtv/Pgb4F1XeheC2PPXyv
+			EJZmbYzcWPG9J5lHmeDgljTVZjKzBRgokhUntTHnFm+5TpkKaA//
+			CmohUOxyqQFvwP96P85a7FswquydTq0vBY1rDkxX49FK9sWT/TEE
+			yVFTCprnVui/CVS3oJWkMd0Tp6cqAgprmVoBG6u89UE1I/82u9Ue
+			lYeQViN33LMGQ50o8qs/dAh80LWca28bNgBoHe1c0TBNPMKEZlv/
+			Fo7P9Vc9mcYWeX2xrvM0eGzQlJZTTZBg9P7TA9ln8zLK38dKb+Wx
+			ggM+2tzORG6ZuXpEehVyANIQivkcDlSEOkqnAgMBAAGjQjBAMA8G
+			A1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQW
+			BBSYPrTCyrwyLZ0OCMvE2YNEuev8DTANBgkqhkiG9w0BAQsFAAOC
+			AQEAAdifQ6Nmx5IdG0XkCLRwTJYkNbrERnPaNh991QuKkD5PkTv5
+			U9lnR5U10LFn2bleiGJ4QTkl6MKIKn7RIDUsyulba3InbAqZxsLy
+			d+WqBgwOYaDwjb9msWuXdpwMWChf/0Oa/sU1XSBAFsNXOqXYVmiQ
+			f0Z/iTjBCmfaVRdxObdBE3/G7rLOgRG3AngfC8PYJ7aifFsJPB65
+			aBqC0qtcR5kL8KUx0WGkPYrpvgR+ce4h6mNtrR4fnjOp+FfJ6AI3
+			VvhfDYeGBUuVP7M9OKIiQHDsb0VdmdzZnnvfaJD/jdgTx3Yn223n
+			bmusW1VfhhGmBbmUY1ELti6rdhWPBhrVKg==
+			</data>
+			<key>PayloadOrganization</key>
+			<string>LunaKey.Net</string>
+		</dict>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadIdentifier</key>
+			<string>net.lunakey.locket.vip.shared.dns</string>
+			<key>PayloadUUID</key>
+			<string>6F3972B1-B778-5EC8-8955-7D4DEF406DF2</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadDisplayName</key>
+			<string>DNS Locket - LunaKey.Net</string>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://freelocket.lunakey.net/dns-query</string>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>api.revenuecat.com</string>
+					<string>.revenuecat.com</string>
+					<string>*.revenuecat.com</string>
+					<string>firebaseremoteconfig.googleapis.com</string>
+					<string>.firebaseremoteconfig.googleapis.com</string>
+					<string>*.firebaseremoteconfig.googleapis.com</string>
+					<string>firebaseremoteconfigrealtime.googleapis.com</string>
+					<string>.firebaseremoteconfigrealtime.googleapis.com</string>
+					<string>*.firebaseremoteconfigrealtime.googleapis.com</string>
+					<string>firebaselogging.googleapis.com</string>
+					<string>.firebaselogging.googleapis.com</string>
+					<string>*.firebaselogging.googleapis.com</string>
+					<string>api.locketcamera.com</string>
+				</array>
+				<key>ServerAddresses</key>
+				<array>
+					<string>180.93.37.157</string>
+				</array>
+			</dict>
+			<key>PayloadOrganization</key>
+			<string>LunaKey.Net</string>
+		</dict>
+	</array>
+</dict>
+</plist>
