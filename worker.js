@@ -73,13 +73,16 @@ export default {
       "Access-Control-Allow-Headers":"Content-Type, Authorization",
       "Vary":"Origin"
     };
-    if (origin === ALLOWED_ORIGIN) headers["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN;
+    const isDeviceCheck = url.pathname === "/api/device/check";
+    const extra = String(env.ALLOWED_ORIGINS || "").split(",").map(x=>x.trim()).filter(Boolean);
+    const originOk = origin === ALLOWED_ORIGIN || extra.includes(origin) || (isDeviceCheck && Boolean(origin));
+    if (originOk) headers["Access-Control-Allow-Origin"] = origin;
     const response = (data,status=200) => Response.json(data,{status,headers});
     if (request.method === "OPTIONS") {
-      if (origin !== ALLOWED_ORIGIN) return new Response(null,{status:403});
+      if (!originOk) return new Response(null,{status:403});
       return new Response(null,{status:204,headers});
     }
-    if (origin && origin !== ALLOWED_ORIGIN) return response({error:"Origin not allowed"},403);
+    if (origin && !originOk) return response({error:"Origin not allowed"},403);
     if (url.pathname === "/health") return response({project:"NHAT DEVICE CONTROL",version:VERSION,status:"online",database:Boolean(env.DB)});
     if (url.pathname === "/api/status") return response({
       name:"NHAT DEVICE CONTROL",version:VERSION,status:"running",
