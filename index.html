@@ -80,31 +80,6 @@ label{display:block;color:var(--soft);font-size:12px;font-weight:600;margin:0 0 
 .message.ok{color:var(--green)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,184,61,.14);flex:0 0 auto;transition:background .3s}
 
-/* ---------- Locket card (gold) ---------- */
-.locket-card{
-  position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  padding:20px 22px;border-radius:var(--radius);
-  border:1px solid rgba(245,184,61,.28);
-  background:linear-gradient(135deg,rgba(245,184,61,.12),rgba(245,184,61,.03) 55%),var(--panel);
-  box-shadow:var(--shadow);
-}
-.locket-card .lt-left{display:flex;align-items:center;gap:14px;min-width:0}
-.locket-badge{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
-  font-size:20px;font-weight:800;color:#2a1c00;
-  background:linear-gradient(145deg,#ffd36b,#f5a524);box-shadow:0 6px 18px rgba(245,165,36,.35);
-}
-.locket-card h2{margin:0;font-size:15px;font-weight:700;line-height:1.35}
-.locket-card h2 span{color:var(--amber)}
-.locket-card p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.locket-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.locket-meta span{
-  border:1px solid rgba(245,184,61,.25);background:rgba(245,184,61,.07);color:#e9cf92;
-  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;
-}
-.locket-btn{background:linear-gradient(145deg,#ffd36b,#f5a524);color:#2a1c00;font-weight:700;box-shadow:0 6px 18px rgba(245,165,36,.25)}
-.locket-btn:hover{background:linear-gradient(145deg,#ffdc85,#f7b034)}
-
 /* ---------- Gate ---------- */
 .gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 18px 56px}
 .gate-brand{display:flex;align-items:center;gap:13px;margin-bottom:26px;font-size:15px;font-weight:800;letter-spacing:.03em}
@@ -115,7 +90,6 @@ label{display:block;color:var(--soft);font-size:12px;font-weight:600;margin:0 0 
 }
 .gate-logo{width:46px;height:46px;border-radius:13px;font-size:21px}
 .gate-stack{width:100%;max-width:440px;display:grid;gap:14px}
-.gate-stack .locket-card{padding:16px 18px}
 .gate-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
 .gate-card h1{font-size:20px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
 .gate-card .sub{margin:0 0 20px;color:var(--muted);font-size:13px}
@@ -178,8 +152,7 @@ section[id]{scroll-margin-top:84px}
 .m-green{background:rgba(61,220,151,.12);color:var(--green)}
 .m-purple{background:rgba(255,236,190,.10);color:#f6e3b0}
 
-.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
-.two-col .locket-card{align-items:flex-start;flex-direction:column;justify-content:center;gap:18px}
+.two-col{display:grid;grid-template-columns:1fr;gap:14px;align-items:stretch}
 .system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .system-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);min-width:0}
 .system-item small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.06em;font-weight:650;text-transform:uppercase}
@@ -282,9 +255,6 @@ section[id]{scroll-margin-top:84px}
   .metrics{grid-template-columns:1fr}
   .system-grid{grid-template-columns:1fr 1fr}
   .gate-card{padding:22px}
-  .locket-card{padding:16px}
-  .locket-card .lt-left{width:100%}
-  .locket-card .locket-btn{width:100%}
 }
 </style>
 </head>
@@ -298,17 +268,6 @@ section[id]{scroll-margin-top:84px}
   </div>
 
   <div class="gate-stack">
-    <div class="locket-card">
-      <div class="lt-left">
-        <div class="locket-badge">L</div>
-        <div>
-          <h2>Locket Gold <span>Free</span> · DNS iPhone</h2>
-          <p>Hồ sơ Locket Gold Free · LunaKey.Net · DNS-over-HTTPS.</p>
-        </div>
-      </div>
-      <button class="locket-btn" id="downloadProfileGate" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Tải hồ sơ DNS Locket</button>
-    </div>
-
     <div class="gate-card">
       <h1>Đăng nhập quản trị</h1>
       <p class="sub">Nhập mật khẩu Admin để mở khu vực quản lý thiết bị.</p>
@@ -368,21 +327,6 @@ section[id]{scroll-margin-top:84px}
     </section>
 
     <section class="two-col">
-      <div class="locket-card">
-        <div class="lt-left">
-          <div class="locket-badge">L</div>
-          <div>
-            <h2>Locket Gold <span>Free</span> · DNS iPhone</h2>
-            <p>Hồ sơ Locket Gold Free · LunaKey.Net · DNS-over-HTTPS cho iOS.</p>
-            <div class="locket-meta"><span>freelocket.lunakey.net</span><span>HTTPS / DoH</span><span>iOS .mobileconfig</span></div>
-          </div>
-        </div>
-        <div>
-          <button class="locket-btn" id="downloadProfile" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Tải hồ sơ DNS Locket (.mobileconfig)</button>
-          <div class="message" id="profileMessage"></div>
-        </div>
-      </div>
-
       <div class="panel">
         <div class="section-title"><h2>Tình trạng hệ thống</h2><p class="sub">Kết nối trực tiếp Cloudflare Worker</p></div>
         <div class="system-grid">
@@ -642,19 +586,6 @@ $("saveConfig").addEventListener("click", async () => {
   } catch (error) { message.textContent = "Không thể lưu: " + error.message; message.className = "message error"; }
 });
 
-const LOCKET_FILE = "LocketGold_VIP_Nguyen_Phi_Nhat.mobileconfig";
-function downloadLocketProfile() {
-  const link = document.createElement("a");
-  link.href = LOCKET_FILE;
-  link.download = LOCKET_FILE;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  const msg = $("profileMessage");
-  if (msg) { msg.textContent = "Đang tải hồ sơ DNS Locket..."; msg.className = "message ok"; }
-}
-$("downloadProfileGate").addEventListener("click", downloadLocketProfile);
-$("downloadProfile").addEventListener("click", downloadLocketProfile);
 
 function updateClock() { const el = $("liveClock"); if (el) el.textContent = new Date().toLocaleTimeString("vi-VN", { hour12: false }); }
 setInterval(updateClock, 1000); updateClock();
