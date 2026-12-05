@@ -387,6 +387,57 @@ async function api(path, options = {}) {
   if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
   return data;
 }
+/* ==== QUẢN LÝ THIẾT BỊ TRÊN FIREBASE: BẮT ĐẦU ====
+   Đăng nhập/phiên/cấu hình vẫn do Worker. Danh sách thiết bị và lệnh kick/ban nằm trên Realtime Database
+   "anime-f57e6" (databaseURL lấy từ tn.html). Cấu trúc dùng chung với device-tracker.js:
+     deviceControl/devices/{id}/sites/{site}     = { lastSeen, browser, os, device }  (tracker ghi)
+     deviceControl/commands/{id}/kicks/{site}    = { until, at }                      (admin ghi, tracker đọc)
+     deviceControl/commands/{id}/bans/{all|site} = { until, at }   (until = 0: chặn vĩnh viễn) */
+const FB_ROOT = "https://anime-f57e6-default-rtdb.asia-southeast1.firebasedatabase.app/deviceControl";
+const FB_SITES = ["vaicanho", "tkbtest"];
+const KICK_MS = 15 * 60 * 1000; // khớp nút "Kick 15p"
+let fbSnapshot = null;
+async function fbRequest(path, options = {}) {
+  const response = await fetch(FB_ROOT + path + ".json", { cache: "no-store", ...options });
+  if (!response.ok) throw new Error("Firebase từ chối (HTTP " + response.status + "). Kiểm tra rules của nhánh deviceControl.");
+  return response.json();
+}
+const banActive = (entry, now) => { if (!entry || typeof entry !== "object") return false; const u = Number(entry.until); return u === 0 || u > now; };
+const kickActive = (entry, now) => Boolean(entry && typeof entry === "object" && Number(entry.until) > now);
+// Đọc đúng 1 lần toàn bộ nhánh deviceControl rồi dựng danh sách theo site.
+async function loadFirebaseDevices(site) {
+  const fb = (await fbRequest("")) || {};
+  fbSnapshot = fb;
+  const devs = fb.devices || {}, cmds = fb.commands || {}, now = Date.now(), out = [];
+  for (const id of Object.keys(devs)) {
+    const a = devs[id] && devs[id].sites && devs[id].sites[site];
+    if (!a || !Number(a.lastSeen)) continue;
+    const c = cmds[id] || {}, d = { id, browser: a.browser, os: a.os, device: a.device, lastSeen: Number(a.lastSeen) };
+    const ban = [c.bans && c.bans.all, c.bans && c.bans[site]].find(b => banActive(b, now));
+    const kick = c.kicks && c.kicks[site];
+    if (ban) { d.status = "banned"; d.until = Number(ban.until); }
+    else if (kickActive(kick, now)) { d.status = "kicked"; d.until = Number(kick.until); }
+    out.push(d);
+  }
+  return out;
+}
+// Ghi lệnh. Đọc trước để không ghi trùng và chỉ ghi đúng nhánh cần đổi (không ghi đè lệnh/site khác).
+async function fbApplyAction({ site, id, action }) {
+  if (!/^[a-f0-9-]{32,64}$/i.test(String(id)) || ![...FB_SITES, "all"].includes(site)) throw new Error("Thiết bị hoặc site không hợp lệ");
+  const targets = site === "all" ? FB_SITES : [site];
+  const now = Date.now();
+  const cur = (await fbRequest("/commands/" + id)) || {};
+  const bans = cur.bans || {}, kicks = cur.kicks || {}, patch = {};
+  if (action === "kick") { for (const s of targets) if (!kickActive(kicks[s], now)) patch["kicks/" + s] = { until: now + KICK_MS, at: now }; }
+  else if (action === "unkick") { for (const s of targets) if (kicks[s]) patch["kicks/" + s] = null; }
+  else if (action === "ban") { if (!banActive(bans[site], now)) patch["bans/" + site] = { until: 0, at: now }; }
+  else if (action === "unban") { for (const k of (site === "all" ? ["all", ...FB_SITES] : [site])) if (bans[k]) patch["bans/" + k] = null; }
+  else throw new Error("Hành động không hợp lệ");
+  if (!Object.keys(patch).length) return { noop: true };
+  await fbRequest("/commands/" + id, { method: "PATCH", body: JSON.stringify(patch) });
+  return { noop: false };
+}
+/* ==== QUẢN LÝ THIẾT BỊ TRÊN FIREBASE: KẾT THÚC ==== */
 function pretty(value) {
   return value === "online" || value === "connected" ? "Hoạt động" :
     value === "configured" ? "Sẵn sàng" : value || "Chưa cấu hình";
@@ -421,12 +472,14 @@ async function loadConfig() {
     $("adminMessage").className = "message ok";
   } catch (error) { $("adminMessage").textContent = error.message; $("adminMessage").className = "message error"; }
 }
-async function loadCounts() {
+async function loadCounts(snapshot) {
   try {
-    const data = await api("/api/admin/device/count");
-    $("totalDevices").textContent = data.total ?? 0;
-    $("countVaicanho").textContent = data.counts?.vaicanho ?? 0;
-    $("countTkbtest").textContent = data.counts?.tkbtest ?? 0;
+    const devs = ((snapshot || (await fbRequest(""))) || {}).devices || {};
+    const has = (d, s) => Boolean(d && d.sites && d.sites[s] && Number(d.sites[s].lastSeen));
+    const ids = Object.keys(devs);
+    $("totalDevices").textContent = ids.filter(i => FB_SITES.some(s => has(devs[i], s))).length;
+    $("countVaicanho").textContent = ids.filter(i => has(devs[i], "vaicanho")).length;
+    $("countTkbtest").textContent = ids.filter(i => has(devs[i], "tkbtest")).length;
   } catch (error) { $("totalDevices").textContent = "—"; console.error(error); }
 }
 async function enterAdminArea() { showApp(); await Promise.all([loadCounts(), loadConfig()]); await loadDevices(); }
@@ -460,18 +513,10 @@ async function loadDevices(append = false, silent = false) {
   const site = $("deviceSite").value, list = $("deviceList");
   if (!silent) { devices = []; nextCursor = null; list.textContent = "Đang tải thiết bị..."; }
   try {
-    // Lấy hết các trang rồi sắp xếp theo hoạt động gần nhất (worker chỉ sắp xếp trong từng trang)
-    let all = [], cursor = null, pages = 0;
-    do {
-      let path = "/api/admin/devices?site=" + encodeURIComponent(site);
-      if (cursor) path += "&cursor=" + encodeURIComponent(cursor);
-      const data = await api(path);
-      all = all.concat(data.devices || []);
-      cursor = data.cursor || null;
-    } while (cursor && ++pages < 30);
+    let all = await loadFirebaseDevices(site);
     all.sort((a, b) => parseTimestamp(b.lastSeen) - parseTimestamp(a.lastSeen));
     devices = all; nextCursor = null;
-    renderDevices(); await loadCounts();
+    renderDevices(); await loadCounts(fbSnapshot);
     $("deviceMessage").textContent = "Đã tải " + devices.length + " thiết bị · " + site;
     $("deviceMessage").className = "message ok";
   } catch (error) {
@@ -554,8 +599,8 @@ function renderDevices() {
         if (!confirm(label + " thiết bị này?")) return;
         button.disabled = true;
         try {
-          await api("/api/admin/device/action", {method:"POST",body:JSON.stringify({site:$("deviceSite").value,id:d.id,action})});
-          $("deviceMessage").textContent = "Đã thực hiện " + label + " thành công."; $("deviceMessage").className = "message ok"; await loadDevices();
+          const outcome = await fbApplyAction({site:$("deviceSite").value,id:d.id,action});
+          $("deviceMessage").textContent = outcome.noop ? "Lệnh " + label + " đã có hiệu lực, không ghi trùng." : "Đã thực hiện " + label + " thành công."; $("deviceMessage").className = "message ok"; await loadDevices();
         } catch (error) { $("deviceMessage").textContent = error.message; $("deviceMessage").className = "message error"; button.disabled = false; }
       }); actions.append(button);
     }
